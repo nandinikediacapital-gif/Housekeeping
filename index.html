@@ -1,0 +1,592 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kedia Advisory - Housekeeping Task MIS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&display=swap">
+<style>
+:root{--navy:#003058;--deep:#00243F;--panel:#0B4175;--mid:#1F6FB2;--gold:#FFC90E;--bg:#F4F7FB;--txt:#34495E;--mute:#5B6B7B;--line:#D6E0EC;--ok:#1B5E2E;--okbg:#DFF3E4;--warn:#5C4500;--warnbg:#FFF3C4;--bad:#9B1C1C;--badbg:#FBE4E4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Century Gothic','Didact Gothic','Noto Sans Devanagari','Noto Sans Gujarati',Arial,sans-serif;font-size:15px;line-height:1.4}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+.hd{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hd img{height:48px;display:block}
+.hd h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+.hd p{margin:2px 0 0;font-size:12.5px;color:#B7C9DC}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hd"><img alt="Kedia Advisory" src="data:image/png;base64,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"><div><h1 id="h1"></h1><p id="hsub"></p></div></div></header>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:14px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label.l{font-size:12px;color:var(--mute);display:block;margin-bottom:3px}
+select,input[type=date],button{font-family:inherit;font-size:14px}
+select,input[type=date]{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--deep);min-height:40px}
+.btn{border:1px solid var(--mid);background:#fff;color:var(--mid);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;font-weight:700}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.who{display:flex;gap:8px;flex-wrap:wrap}
+.who button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;min-height:40px;cursor:pointer;color:var(--deep)}
+.who button.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin:4px 0 12px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:11px 16px;font-weight:700;color:var(--mute);cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs button.on{color:var(--navy);border-bottom-color:var(--gold)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-top:3px solid var(--mid);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;color:var(--navy)}
+.kpi span{font-size:12px;color:var(--mute)}
+.emps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.emp{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.emp b{color:var(--deep);display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #E5C34A;background:var(--warnbg);color:var(--warn);border-radius:16px;padding:3px 10px;font-size:12.5px;font-weight:700;font-family:inherit;white-space:nowrap}
+.chip.v{background:var(--okbg);color:var(--ok);border-color:#7DBB8E}
+button.chip{cursor:pointer}
+.grp{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--panel);font-weight:700;padding:14px 4px 6px;border-bottom:1px solid var(--line)}
+.task{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #EAF0F7}
+.tick{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--mid);background:#fff;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.tick.me{background:var(--navy);border-color:var(--navy)}
+.tick.ro{border-color:var(--line);cursor:default}
+.tick.done{border-color:var(--ok)}
+.tk{flex:1;min-width:0}
+.tk .n{color:var(--deep);font-weight:600}
+.tk .m{font-size:12px;color:var(--mute);margin-top:2px}
+.tag{display:inline-block;font-size:11px;border-radius:10px;padding:1px 8px;margin-right:6px;background:#E6EEF7;color:var(--panel);font-weight:700}
+.tag.od{background:var(--badbg);color:var(--bad)}
+.tg{flex:none;max-width:52%;display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+.vbtn{min-height:36px;padding:5px 12px;font-size:13px}
+.vbtn.isv{background:var(--okbg);border-color:#7DBB8E;color:var(--ok)}
+.note{font-size:13px;color:var(--mute)}
+.banner{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:700}
+td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:8px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}
+#toast.on{opacity:1}
+#modal{position:fixed;inset:0;background:rgba(0,36,63,.55);display:none;place-items:center;z-index:8;padding:16px}
+#modal.on{display:grid}
+#modal .box{background:#fff;border-radius:12px;padding:16px;width:min(560px,100%);border-top:4px solid var(--gold)}
+#modal textarea{width:100%;height:260px;font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px}
+
+.login{max-width:460px;margin:18px auto}
+.login h2{margin:0 0 4px;color:var(--deep);font-size:20px}
+.login input[type=password],.fld{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;font-family:inherit;margin:4px 0 10px;min-height:44px}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;color:var(--deep);font-family:inherit;font-size:14px}
+.langs button.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+.err{color:var(--bad);font-weight:700;min-height:20px;margin:0 0 6px}
+.hi{background:var(--okbg);border-radius:8px;padding:8px 12px;font-size:13.5px;color:var(--ok);margin:8px 0}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 16px 30px}
+@media (max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}.emps{grid-template-columns:repeat(2,1fr)}.task{flex-wrap:wrap}.tg{max-width:100%;width:100%;justify-content:flex-start;padding-left:54px}}
+</style>
+
+<main>
+<div id="banner"></div>
+<div id="top"></div>
+
+<div id="app" style="display:none">
+<div class="tabs" id="tabs"></div>
+<div id="flt"></div>
+<div id="view"></div>
+</div>
+</main>
+<footer id="foot"></footer>
+<div id="toast"></div>
+<div id="modal"><div class="box" id="mbox"></div></div>
+
+<script>
+const LANGS=[["en","English"],["hi","हिन्दी"],["mr","मराठी"],["gu","ગુજરાતી"]];
+const LOC={en:"en-IN",hi:"hi-IN",mr:"mr-IN",gu:"gu-IN"};
+const NM={Yashoda:{hi:"यशोदा",mr:"यशोदा",gu:"યશોદા"},Anita:{hi:"अनिता",mr:"अनिता",gu:"અનિતા"},Abhijeet:{hi:"अभिजीत",mr:"अभिजीत",gu:"અભિજીત"},Aniket:{hi:"अनिकेत",mr:"अनिकेत",gu:"અનિકેત"},Manisha:{hi:"मनीषा",mr:"मनीषा",gu:"મનીષા"},Vijay:{hi:"विजय",mr:"विजय",gu:"વિજય"},Ajay:{hi:"अजय",mr:"अजय",gu:"અજય"}};
+const DAYS={en:["","Mon","Tue","Wed","Thu","Fri","Sat"],hi:["","सोम","मंगल","बुध","गुरु","शुक्र","शनि"],mr:["","सोम","मंगळ","बुध","गुरु","शुक्र","शनि"],gu:["","સોમ","મંગળ","બુધ","ગુરુ","શુક્ર","શનિ"]};
+
+const I={
+en:{shareB:"Send my ticks",shareTitle:"Share ticks on WhatsApp",shareW:"Send on WhatsApp",impB:"Import ticks",impTitle:"Paste the WhatsApp messages here (you can paste several)",impDo:"Import",impDone:"{n} ticks imported",impNone:"No valid code found",forgotB:"Forgot password? Reset to 1234",nostore:"This phone is not saving data in this mode. Open this file in Chrome.",sline:"{n} ticks - {d}",title:"Housekeeping Task MIS",sub:"Daily, weekly and monthly tasks - tick when done, TL verifies",
+ login:"Sign in",pick:"Tap your name",pwd:"Password",signin:"Sign in",defnote:"Default password is 1234. Please change it after your first sign in.",forgot:"Forgot your password? Ask the TL (Manisha) to reset it.",
+ wrong:"Wrong password",hello:"Hello, {n}",logout:"Logout",chg:"Change password",old:"Current password",nw:"New password (min 4 characters)",conf:"Confirm new password",save:"Save",cancel:"Cancel",
+ changed:"Password changed",nomatch:"Passwords do not match",short:"Password must be at least 4 characters",resetT:"Reset a staff password to 1234",resetB:"Reset to 1234",resetDone:"Password reset to 1234",
+ lang:"Language",mgr:"Manager",viewonly:"Manager login is view only",
+ d:"Daily tasks",w:"Weekly tasks",m:"Monthly tasks",r:"Report",date:"Date",today:"Today",tdy:" (today)",past:" - past date, view only",fut:" - future date, view only",
+ ktot:"Total tasks",kdone:"Ticked by staff",kpend:"Pending",kver:"Verified by TL",emp:"{a} ticked · {b} verified",
+ sf:"Status filter",sall:"All tasks",spend:"Pending (not ticked)",sawait:"Ticked, awaiting TL verification",sdone:"Ticked (any)",sver:"Verified",
+ wd:"Weekday",alld:"All days",thisd:"Due on this weekday",rep:"Day report",vall:"Verify all ticked",ver:"Verify",verd:"✓ Verified",
+ wnote:"Week of {d}. Each weekly task shows its due day; tick it once it is done.",mnote:"Month: ",due:"Due {d}",od:"Overdue",missed:"Missed",none:"No tasks match this filter.",todaytag:" - today",
+ tickonly:"You can tick only for the current period (today / this week / this month)",locked:"Already verified by TL. Ask the TL to un-verify first.",onlytl:"Only the TL can verify",noticks:"Nobody has ticked this task yet",nothing:"Nothing pending to verify",savefail:"Could not save. Check your internet.",
+ nosign:"Please sign in to claude.ai to use this page.",loading:"Loading...",slow:"Loading is slow. Check your internet.",
+ e:"Employee",dt:"Daily ticks",wt:"Weekly ticks",mt:"Monthly ticks",tt:"Total ticks",vv:"Verified",vp:"Verified %",ddone:"Daily tasks done",pnd:"Pending",vtl:"Verified by TL",mchg:"(change the date above to view another month)",
+ rtitle:"Day report (copy and share on WhatsApp)",copy:"Copy",close:"Close",copied:"Copied",rhead:"Kedia Advisory - Housekeeping Report",rl1:"Daily tasks: {x} of {N} done, {y} verified by TL.",rl2:"{e}: {n} tasks ticked",rl3:"Pending ({k}):",rnone:"None",
+ foot:"Ticks can be recorded for today only; earlier dates are view-only.",
+ c:["Opening","Floors and common areas","Washrooms - Ground floor","Washrooms - First floor - Gents","Washrooms - First floor - Ladies","Washrooms - Second floor","Kitchen, pantry and tea","Cabins and rooms","System cleaning","Errands"]},
+hi:{shareB:"मेरे टिक भेजें",shareTitle:"WhatsApp पर टिक साझा करें",shareW:"WhatsApp पर भेजें",impB:"टिक इम्पोर्ट करें",impTitle:"यहाँ WhatsApp संदेश पेस्ट करें (कई एक साथ चल सकते हैं)",impDo:"इम्पोर्ट",impDone:"{n} टिक इम्पोर्ट हुए",impNone:"कोई सही कोड नहीं मिला",forgotB:"पासवर्ड भूल गए? 1234 पर रीसेट करें",nostore:"इस मोड में फ़ोन डेटा सेव नहीं कर रहा। इस फ़ाइल को Chrome में खोलें।",sline:"{n} टिक - {d}",title:"हाउसकीपिंग टास्क MIS",sub:"दैनिक, साप्ताहिक और मासिक कार्य - पूरा होने पर टिक करें, TL जाँच करेगी",
+ login:"लॉगिन",pick:"अपना नाम चुनें",pwd:"पासवर्ड",signin:"लॉगिन करें",defnote:"डिफ़ॉल्ट पासवर्ड 1234 है। पहली बार लॉगिन के बाद इसे बदल लें।",forgot:"पासवर्ड भूल गए? TL (मनीषा) से रीसेट करवाएँ।",
+ wrong:"गलत पासवर्ड",hello:"नमस्ते, {n}",logout:"लॉगआउट",chg:"पासवर्ड बदलें",old:"मौजूदा पासवर्ड",nw:"नया पासवर्ड (कम से कम 4 अक्षर)",conf:"नया पासवर्ड दोबारा लिखें",save:"सेव करें",cancel:"रद्द करें",
+ changed:"पासवर्ड बदल गया",nomatch:"पासवर्ड मेल नहीं खाते",short:"पासवर्ड कम से कम 4 अक्षर का होना चाहिए",resetT:"किसी स्टाफ का पासवर्ड 1234 पर रीसेट करें",resetB:"1234 पर रीसेट करें",resetDone:"पासवर्ड 1234 पर रीसेट हो गया",
+ lang:"भाषा",mgr:"मैनेजर",viewonly:"मैनेजर लॉगिन केवल देखने के लिए है",
+ d:"दैनिक कार्य",w:"साप्ताहिक कार्य",m:"मासिक कार्य",r:"रिपोर्ट",date:"तारीख",today:"आज",tdy:" (आज)",past:" - बीती तारीख, केवल देखने के लिए",fut:" - आगे की तारीख, केवल देखने के लिए",
+ ktot:"कुल कार्य",kdone:"स्टाफ द्वारा टिक किए",kpend:"बाकी",kver:"TL द्वारा जाँचे गए",emp:"{a} टिक · {b} जाँचे गए",
+ sf:"स्थिति फ़िल्टर",sall:"सभी कार्य",spend:"बाकी (टिक नहीं)",sawait:"टिक किए, TL की जाँच बाकी",sdone:"टिक किए गए",sver:"जाँचे गए",
+ wd:"वार",alld:"सभी दिन",thisd:"इस वार के कार्य",rep:"दिन की रिपोर्ट",vall:"सभी टिक किए गए जाँचें",ver:"जाँचें",verd:"✓ जाँचा गया",
+ wnote:"सप्ताह: {d}। हर साप्ताहिक कार्य के साथ उसका दिन दिया है; काम पूरा होने पर टिक करें।",mnote:"महीना: ",due:"दिन: {d}",od:"देर हो गई",missed:"छूट गया",none:"इस फ़िल्टर में कोई कार्य नहीं।",todaytag:" - आज",
+ tickonly:"टिक केवल मौजूदा अवधि (आज / इस सप्ताह / इस महीने) के लिए किए जा सकते हैं",locked:"TL ने पहले ही जाँच लिया है। पहले TL से जाँच हटवाएँ।",onlytl:"केवल TL जाँच सकती है",noticks:"इस कार्य को अभी किसी ने टिक नहीं किया",nothing:"जाँचने के लिए कुछ बाकी नहीं",savefail:"सेव नहीं हो सका। इंटरनेट जाँचें।",
+ nosign:"इस पेज का उपयोग करने के लिए कृपया claude.ai में साइन इन करें।",loading:"लोड हो रहा है...",slow:"लोड होने में देर हो रही है। इंटरनेट जाँचें।",
+ e:"कर्मचारी",dt:"दैनिक टिक",wt:"साप्ताहिक टिक",mt:"मासिक टिक",tt:"कुल टिक",vv:"जाँचे गए",vp:"जाँचे गए %",ddone:"पूरे हुए दैनिक कार्य",pnd:"बाकी",vtl:"TL द्वारा जाँचे गए",mchg:"(दूसरा महीना देखने के लिए ऊपर तारीख बदलें)",
+ rtitle:"दिन की रिपोर्ट (कॉपी करके WhatsApp पर भेजें)",copy:"कॉपी करें",close:"बंद करें",copied:"कॉपी हो गया",rhead:"Kedia Advisory - हाउसकीपिंग रिपोर्ट",rl1:"दैनिक कार्य: {N} में से {x} पूरे, {y} TL द्वारा जाँचे गए।",rl2:"{e}: {n} कार्य टिक किए",rl3:"बाकी ({k}):",rnone:"कोई नहीं",
+ foot:"टिक केवल आज के लिए किए जा सकते हैं; पुरानी तारीखें केवल देखने के लिए हैं।",
+ c:["शुरुआत","फ़्लोर और सामान्य क्षेत्र","वॉशरूम - ग्राउंड फ्लोर","वॉशरूम - पहली मंज़िल - जेंट्स","वॉशरूम - पहली मंज़िल - लेडीज़","वॉशरूम - दूसरी मंज़िल","किचन, पैंट्री और चाय","केबिन और कमरे","सिस्टम की सफाई","बाहर के काम"]},
+mr:{shareB:"माझे टिक पाठवा",shareTitle:"WhatsApp वर टिक शेअर करा",shareW:"WhatsApp वर पाठवा",impB:"टिक इम्पोर्ट करा",impTitle:"येथे WhatsApp संदेश पेस्ट करा (अनेक एकत्र चालतील)",impDo:"इम्पोर्ट",impDone:"{n} टिक इम्पोर्ट झाले",impNone:"योग्य कोड सापडला नाही",forgotB:"पासवर्ड विसरलात? 1234 वर रीसेट करा",nostore:"या मोडमध्ये फोन डेटा सेव्ह करत नाही. ही फाईल Chrome मध्ये उघडा.",sline:"{n} टिक - {d}",title:"हाऊसकीपिंग टास्क MIS",sub:"दैनंदिन, साप्ताहिक आणि मासिक कामे - काम झाल्यावर टिक करा, TL तपासेल",
+ login:"लॉगिन",pick:"तुमचे नाव निवडा",pwd:"पासवर्ड",signin:"लॉगिन करा",defnote:"डिफॉल्ट पासवर्ड 1234 आहे. पहिल्या लॉगिननंतर तो बदला.",forgot:"पासवर्ड विसरलात? TL (मनीषा) कडून रीसेट करून घ्या.",
+ wrong:"चुकीचा पासवर्ड",hello:"नमस्कार, {n}",logout:"लॉगआउट",chg:"पासवर्ड बदला",old:"सध्याचा पासवर्ड",nw:"नवीन पासवर्ड (किमान 4 अक्षरे)",conf:"नवीन पासवर्ड पुन्हा लिहा",save:"सेव्ह करा",cancel:"रद्द करा",
+ changed:"पासवर्ड बदलला",nomatch:"पासवर्ड जुळत नाहीत",short:"पासवर्ड किमान 4 अक्षरांचा असावा",resetT:"एखाद्या स्टाफचा पासवर्ड 1234 वर रीसेट करा",resetB:"1234 वर रीसेट करा",resetDone:"पासवर्ड 1234 वर रीसेट झाला",
+ lang:"भाषा",mgr:"मॅनेजर",viewonly:"मॅनेजर लॉगिन फक्त पाहण्यासाठी आहे",
+ d:"दैनंदिन कामे",w:"साप्ताहिक कामे",m:"मासिक कामे",r:"अहवाल",date:"तारीख",today:"आज",tdy:" (आज)",past:" - मागील तारीख, फक्त पाहण्यासाठी",fut:" - पुढील तारीख, फक्त पाहण्यासाठी",
+ ktot:"एकूण कामे",kdone:"स्टाफने टिक केलेली",kpend:"बाकी",kver:"TL ने तपासलेली",emp:"{a} टिक · {b} तपासले",
+ sf:"स्थिती फिल्टर",sall:"सर्व कामे",spend:"बाकी (टिक नाही)",sawait:"टिक केले, TL तपासणी बाकी",sdone:"टिक केलेली",sver:"तपासलेली",
+ wd:"वार",alld:"सर्व दिवस",thisd:"या वाराची कामे",rep:"दिवसाचा अहवाल",vall:"सर्व टिक केलेली तपासा",ver:"तपासा",verd:"✓ तपासले",
+ wnote:"आठवडा: {d}. प्रत्येक साप्ताहिक कामाचा दिवस दिला आहे; काम झाल्यावर टिक करा.",mnote:"महिना: ",due:"दिवस: {d}",od:"उशीर झाला",missed:"राहिले",none:"या फिल्टरमध्ये कोणतेही काम नाही.",todaytag:" - आज",
+ tickonly:"टिक फक्त सध्याच्या कालावधीसाठी (आज / या आठवड्यात / या महिन्यात) करता येतात",locked:"TL ने आधीच तपासले आहे. आधी TL ला तपासणी काढायला सांगा.",onlytl:"फक्त TL तपासू शकते",noticks:"हे काम अजून कोणीही टिक केलेले नाही",nothing:"तपासण्यासाठी काही बाकी नाही",savefail:"सेव्ह होऊ शकले नाही. इंटरनेट तपासा.",
+ nosign:"हे पेज वापरण्यासाठी कृपया claude.ai मध्ये साइन इन करा.",loading:"लोड होत आहे...",slow:"लोड होण्यास उशीर होत आहे. इंटरनेट तपासा.",
+ e:"कर्मचारी",dt:"दैनंदिन टिक",wt:"साप्ताहिक टिक",mt:"मासिक टिक",tt:"एकूण टिक",vv:"तपासले",vp:"तपासले %",ddone:"पूर्ण झालेली दैनंदिन कामे",pnd:"बाकी",vtl:"TL ने तपासले",mchg:"(दुसरा महिना पाहण्यासाठी वरची तारीख बदला)",
+ rtitle:"दिवसाचा अहवाल (कॉपी करून WhatsApp वर पाठवा)",copy:"कॉपी करा",close:"बंद करा",copied:"कॉपी झाले",rhead:"Kedia Advisory - हाऊसकीपिंग अहवाल",rl1:"दैनंदिन कामे: {N} पैकी {x} पूर्ण, {y} TL ने तपासली.",rl2:"{e}: {n} कामे टिक केली",rl3:"बाकी ({k}):",rnone:"काहीही नाही",
+ foot:"टिक फक्त आजसाठी करता येतात; मागील तारखा फक्त पाहण्यासाठी आहेत.",
+ c:["सुरुवात","मजले आणि सामायिक जागा","वॉशरूम - ग्राउंड फ्लोअर","वॉशरूम - पहिला मजला - जेंट्स","वॉशरूम - पहिला मजला - लेडीज","वॉशरूम - दुसरा मजला","किचन, पँट्री आणि चहा","केबिन आणि खोल्या","सिस्टीमची साफसफाई","बाहेरची कामे"]},
+gu:{shareB:"મારા ટિક મોકલો",shareTitle:"WhatsApp પર ટિક શેર કરો",shareW:"WhatsApp પર મોકલો",impB:"ટિક ઇમ્પોર્ટ કરો",impTitle:"અહીં WhatsApp સંદેશ પેસ્ટ કરો (ઘણા સાથે ચાલશે)",impDo:"ઇમ્પોર્ટ",impDone:"{n} ટિક ઇમ્પોર્ટ થયા",impNone:"માન્ય કોડ મળ્યો નથી",forgotB:"પાસવર્ડ ભૂલી ગયા? 1234 પર રીસેટ કરો",nostore:"આ મોડમાં ફોન ડેટા સેવ કરતો નથી. આ ફાઇલ Chrome માં ખોલો.",sline:"{n} ટિક - {d}",title:"હાઉસકીપિંગ ટાસ્ક MIS",sub:"દૈનિક, સાપ્તાહિક અને માસિક કામ - પૂરું થાય ત્યારે ટિક કરો, TL ચકાસશે",
+ login:"લૉગિન",pick:"તમારું નામ પસંદ કરો",pwd:"પાસવર્ડ",signin:"લૉગિન કરો",defnote:"ડિફોલ્ટ પાસવર્ડ 1234 છે. પહેલી વાર લૉગિન કર્યા પછી તેને બદલો.",forgot:"પાસવર્ડ ભૂલી ગયા? TL (મનીષા) પાસે રીસેટ કરાવો.",
+ wrong:"ખોટો પાસવર્ડ",hello:"નમસ્તે, {n}",logout:"લૉગઆઉટ",chg:"પાસવર્ડ બદલો",old:"હાલનો પાસવર્ડ",nw:"નવો પાસવર્ડ (ઓછામાં ઓછા 4 અક્ષર)",conf:"નવો પાસવર્ડ ફરીથી લખો",save:"સેવ કરો",cancel:"રદ કરો",
+ changed:"પાસવર્ડ બદલાઈ ગયો",nomatch:"પાસવર્ડ મેળ ખાતા નથી",short:"પાસવર્ડ ઓછામાં ઓછા 4 અક્ષરનો હોવો જોઈએ",resetT:"કોઈ સ્ટાફનો પાસવર્ડ 1234 પર રીસેટ કરો",resetB:"1234 પર રીસેટ કરો",resetDone:"પાસવર્ડ 1234 પર રીસેટ થયો",
+ lang:"ભાષા",mgr:"મેનેજર",viewonly:"મેનેજર લૉગિન ફક્ત જોવા માટે છે",
+ d:"દૈનિક કામ",w:"સાપ્તાહિક કામ",m:"માસિક કામ",r:"રિપોર્ટ",date:"તારીખ",today:"આજ",tdy:" (આજ)",past:" - ગઈ તારીખ, ફક્ત જોવા માટે",fut:" - આગળની તારીખ, ફક્ત જોવા માટે",
+ ktot:"કુલ કામ",kdone:"સ્ટાફે ટિક કર્યા",kpend:"બાકી",kver:"TL એ ચકાસેલા",emp:"{a} ટિક · {b} ચકાસ્યા",
+ sf:"સ્ટેટસ ફિલ્ટર",sall:"બધાં કામ",spend:"બાકી (ટિક નથી)",sawait:"ટિક કર્યા, TL ચકાસણી બાકી",sdone:"ટિક કરેલા",sver:"ચકાસેલા",
+ wd:"વાર",alld:"બધા દિવસ",thisd:"આ વારનાં કામ",rep:"દિવસનો રિપોર્ટ",vall:"બધા ટિક કરેલા ચકાસો",ver:"ચકાસો",verd:"✓ ચકાસ્યું",
+ wnote:"અઠવાડિયું: {d}. દરેક સાપ્તાહિક કામનો દિવસ આપેલો છે; કામ પૂરું થાય ત્યારે ટિક કરો.",mnote:"મહિનો: ",due:"દિવસ: {d}",od:"મોડું થયું",missed:"ચૂકી ગયું",none:"આ ફિલ્ટરમાં કોઈ કામ નથી.",todaytag:" - આજે",
+ tickonly:"ટિક ફક્ત હાલના સમયગાળા (આજ / આ અઠવાડિયું / આ મહિનો) માટે થઈ શકે છે",locked:"TL એ પહેલેથી ચકાસ્યું છે. પહેલા TL પાસે ચકાસણી હટાવડાવો.",onlytl:"ફક્ત TL ચકાસી શકે",noticks:"આ કામ હજી કોઈએ ટિક કર્યું નથી",nothing:"ચકાસવા માટે કંઈ બાકી નથી",savefail:"સેવ થઈ શક્યું નથી. ઇન્ટરનેટ તપાસો.",
+ nosign:"આ પેજ વાપરવા માટે કૃપા કરીને claude.ai માં સાઇન ઇન કરો.",loading:"લોડ થઈ રહ્યું છે...",slow:"લોડ થવામાં વાર લાગે છે. ઇન્ટરનેટ તપાસો.",
+ e:"કર્મચારી",dt:"દૈનિક ટિક",wt:"સાપ્તાહિક ટિક",mt:"માસિક ટિક",tt:"કુલ ટિક",vv:"ચકાસ્યા",vp:"ચકાસ્યા %",ddone:"પૂર્ણ થયેલાં દૈનિક કામ",pnd:"બાકી",vtl:"TL એ ચકાસ્યા",mchg:"(બીજો મહિનો જોવા માટે ઉપરની તારીખ બદલો)",
+ rtitle:"દિવસનો રિપોર્ટ (કોપી કરીને WhatsApp પર મોકલો)",copy:"કોપી કરો",close:"બંધ કરો",copied:"કોપી થયું",rhead:"Kedia Advisory - હાઉસકીપિંગ રિપોર્ટ",rl1:"દૈનિક કામ: {N} માંથી {x} પૂર્ણ, {y} TL એ ચકાસ્યા.",rl2:"{e}: {n} કામ ટિક કર્યા",rl3:"બાકી ({k}):",rnone:"કોઈ નહીં",
+ foot:"ટિક ફક્ત આજ માટે થઈ શકે છે; જૂની તારીખો ફક્ત જોવા માટે છે.",
+ c:["શરૂઆત","ફ્લોર અને સામાન્ય જગ્યા","વોશરૂમ - ગ્રાઉન્ડ ફ્લોર","વોશરૂમ - પહેલો માળ - જેન્ટ્સ","વોશરૂમ - પહેલો માળ - લેડીઝ","વોશરૂમ - બીજો માળ","કિચન, પેન્ટ્રી અને ચા","કેબિન અને રૂમ","સિસ્ટમની સફાઈ","બહારનાં કામ"]}
+};
+
+const T=[
+{id:"D01",f:"D",k:0,t:"Open office shutters and switch on the lights"},
+{id:"D02",f:"D",k:0,t:"Sweep the office entrance gate and the road outside"},
+{id:"D03",f:"D",k:0,t:"Clean the office front area"},
+{id:"D04",f:"D",k:1,t:"Ground floor sweeping and mopping"},
+{id:"D05",f:"D",k:1,t:"First floor sweeping and mopping"},
+{id:"D06",f:"D",k:1,t:"Second floor sweeping and mopping"},
+{id:"D07",f:"D",k:1,t:"Staircase cleaning"},
+{id:"D08",f:"D",k:1,t:"Upper and lower terrace cleaning"},
+{id:"D09",f:"D",k:2,t:"Ground floor washroom cleaning - 1st time (10 AM)"},
+{id:"D29",f:"D",k:2,t:"Ground floor washroom cleaning - 2nd time"},
+{id:"D10",f:"D",k:3,t:"First floor gents washroom cleaning - 1st time"},
+{id:"D13",f:"D",k:3,t:"First floor gents washroom cleaning - 2nd time"},
+{id:"D30",f:"D",k:4,t:"First floor ladies washroom cleaning - 1st time"},
+{id:"D31",f:"D",k:4,t:"First floor ladies washroom cleaning - 2nd time"},
+{id:"D11",f:"D",k:5,t:"Second floor washroom cleaning - 1st time"},
+{id:"D14",f:"D",k:5,t:"Second floor washroom cleaning - 2nd time"},
+{id:"D15",f:"D",k:6,t:"Kitchen platform, sink and utensils cleaning"},
+{id:"D16",f:"D",k:6,t:"Kitchen cleaning"},
+{id:"D17",f:"D",k:6,t:"Bring milk for tea"},
+{id:"D18",f:"D",k:6,t:"Make tea for staff"},
+{id:"D19",f:"D",k:6,t:"Make tea for staff - evening (2:30 to 3:00 PM)"},
+{id:"D20",f:"D",k:6,t:"Fill water bottles"},
+{id:"D21",f:"D",k:6,t:"Clean bottles, refill them and check the water tank"},
+{id:"D34",f:"D",k:6,t:"Water tank level check"},
+{id:"D22",f:"D",k:6,t:"Bring tiffin / lunch"},
+{id:"D23",f:"D",k:7,t:"Director cabin (VIJ) - table cleaning only"},
+{id:"D24",f:"D",k:7,t:"Director cabin (AJY) - table cleaning only"},
+{id:"D35",f:"D",k:7,t:"Suresh Sir cabin cleaning"},
+{id:"D25",f:"D",k:7,t:"Conference room - table cleaning only"},
+{id:"D26",f:"D",k:8,t:"System cleaning - Ground floor"},
+{id:"D32",f:"D",k:8,t:"System cleaning - First floor"},
+{id:"D33",f:"D",k:8,t:"System cleaning - Second floor"},
+{id:"D27",f:"D",k:9,t:"Bank work"},
+{id:"D28",f:"D",k:9,t:"Client visit"},
+{id:"W01",f:"W",d:1,t:"Windows cleaning"},
+{id:"W02",f:"W",d:1,t:"Fans cleaning"},
+{id:"W03",f:"W",d:2,t:"Remove cobwebs on all floors"},
+{id:"W04",f:"W",d:2,t:"Clean all glass"},
+{id:"W05",f:"W",d:2,t:"Water dispenser cleaning"},
+{id:"W06",f:"W",d:3,t:"Clean all trophies"},
+{id:"W07",f:"W",d:3,t:"Clean all ducts"},
+{id:"W08",f:"W",d:3,t:"Server room cleaning"},
+{id:"W09",f:"W",d:4,t:"Washroom deep cleaning"},
+{id:"W22",f:"W",d:4,t:"First floor - Ajay Sir washroom cleaning"},
+{id:"W23",f:"W",d:4,t:"Second floor - Suresh Sir washroom cleaning"},
+{id:"W10",f:"W",d:4,t:"Clean the top of the server boxes"},
+{id:"W11",f:"W",d:4,t:"Gallery cleaning"},
+{id:"W12",f:"W",d:4,t:"Inverter room cleaning"},
+{id:"W13",f:"W",d:5,t:"Wash the door mats"},
+{id:"W14",f:"W",d:5,t:"Chairs cleaning"},
+{id:"W15",f:"W",d:5,t:"A/C filter cleaning"},
+{id:"W16",f:"W",d:6,t:"Carpet vacuum cleaning"},
+{id:"W17",f:"W",d:6,t:"Pantry deep cleaning"},
+{id:"W18",f:"W",d:6,t:"Store room cleaning"},
+{id:"W19",f:"W",d:6,t:"Open the windows for 2 hours"},
+{id:"W20",f:"W",d:6,t:"Clean all doors"},
+{id:"W21",f:"W",d:6,t:"Artificial trees cleaning"},
+{id:"M01",f:"M",t:"Pest control"},
+{id:"M02",f:"M",t:"Record a video of all offices (once a month)"}
+];
+// translations: [hi, mr, gu]
+const TR={
+D01:["कार्यालय का शटर खोलना और लाइटें चालू करना","कार्यालयाचे शटर उघडणे आणि लाईट्स सुरू करणे","ઓફિસનું શટર ખોલવું અને લાઇટ ચાલુ કરવી"],
+D02:["कार्यालय के प्रवेश द्वार और बाहर की सड़क पर झाड़ू लगाना","कार्यालयाच्या प्रवेशद्वारावर आणि बाहेरच्या रस्त्यावर झाडू मारणे","ઓફિસના પ્રવેશદ્વાર અને બહારના રસ્તા પર ઝાડુ મારવું"],
+D03:["कार्यालय के सामने की सफाई","कार्यालयासमोरील जागेची साफसफाई","ઓફિસની સામેની જગ્યાની સફાઈ"],
+D04:["ग्राउंड फ्लोर की झाड़ू और पोछा","तळमजल्याची झाडू आणि फरशी पुसणे","ગ્રાઉન્ડ ફ્લોર પર ઝાડુ અને પોતું"],
+D05:["पहली मंज़िल की झाड़ू और पोछा","पहिल्या मजल्याची झाडू आणि फरशी पुसणे","પહેલા માળે ઝાડુ અને પોતું"],
+D06:["दूसरी मंज़िल की झाड़ू और पोछा","दुसऱ्या मजल्याची झाडू आणि फरशी पुसणे","બીજા માળે ઝાડુ અને પોતું"],
+D07:["सीढ़ियों की सफाई","जिन्याची साफसफाई","દાદરની સફાઈ"],
+D08:["ऊपर और नीचे की छत (टैरेस) की सफाई","वरच्या आणि खालच्या टेरेसची साफसफाई","ઉપરના અને નીચેના ટેરેસની સફાઈ"],
+D09:["ग्राउंड फ्लोर वॉशरूम की सफाई - पहली बार (सुबह 10 बजे)","ग्राउंड फ्लोअर वॉशरूमची साफसफाई - पहिल्यांदा (सकाळी 10 वाजता)","ગ્રાઉન્ડ ફ્લોર વોશરૂમની સફાઈ - પહેલી વાર (સવારે 10 વાગ્યે)"],
+D10:["पहली मंज़िल जेंट्स वॉशरूम की सफाई - पहली बार","पहिल्या मजल्यावरील जेंट्स वॉशरूमची साफसफाई - पहिल्यांदा","પહેલા માળના જેન્ટ્સ વોશરૂમની સફાઈ - પહેલી વાર"],
+D30:["पहली मंज़िल लेडीज़ वॉशरूम की सफाई - पहली बार","पहिल्या मजल्यावरील लेडीज वॉशरूमची साफसफाई - पहिल्यांदा","પહેલા માળના લેડીઝ વોશરૂમની સફાઈ - પહેલી વાર"],
+D11:["दूसरी मंज़िल के वॉशरूम की सफाई - पहली बार","दुसऱ्या मजल्यावरील वॉशरूमची साफसफाई - पहिल्यांदा","બીજા માળના વોશરૂમની સફાઈ - પહેલી વાર"],
+D29:["ग्राउंड फ्लोर वॉशरूम की सफाई - दूसरी बार","ग्राउंड फ्लोअर वॉशरूमची साफसफाई - दुसऱ्यांदा","ગ્રાઉન્ડ ફ્લોર વોશરૂમની સફાઈ - બીજી વાર"],
+D13:["पहली मंज़िल जेंट्स वॉशरूम की सफाई - दूसरी बार","पहिल्या मजल्यावरील जेंट्स वॉशरूमची साफसफाई - दुसऱ्यांदा","પહેલા માળના જેન્ટ્સ વોશરૂમની સફાઈ - બીજી વાર"],
+D31:["पहली मंज़िल लेडीज़ वॉशरूम की सफाई - दूसरी बार","पहिल्या मजल्यावरील लेडीज वॉशरूमची साफसफाई - दुसऱ्यांदा","પહેલા માળના લેડીઝ વોશરૂમની સફાઈ - બીજી વાર"],
+D14:["दूसरी मंज़िल के वॉशरूम की सफाई - दूसरी बार","दुसऱ्या मजल्यावरील वॉशरूमची साफसफाई - दुसऱ्यांदा","બીજા માળના વોશરૂમની સફાઈ - બીજી વાર"],
+D15:["किचन प्लेटफॉर्म, सिंक और बर्तनों की सफाई","किचन ओटा, सिंक आणि भांड्यांची साफसफाई","કિચન પ્લેટફોર્મ, સિંક અને વાસણોની સફાઈ"],
+D16:["रसोई (किचन) की सफाई","स्वयंपाकघराची (किचन) साफसफाई","રસોડાની (કિચન) સફાઈ"],
+D17:["चाय के लिए दूध लाना","चहासाठी दूध आणणे","ચા માટે દૂધ લાવવું"],
+D18:["स्टाफ के लिए चाय बनाना","स्टाफसाठी चहा बनवणे","સ્ટાફ માટે ચા બનાવવી"],
+D19:["स्टाफ के लिए चाय बनाना - शाम (2:30 से 3:00 बजे)","स्टाफसाठी चहा बनवणे - संध्याकाळी (2:30 ते 3:00)","સ્ટાફ માટે ચા બનાવવી - સાંજે (2:30 થી 3:00)"],
+D20:["पानी की बोतलें भरना","पाण्याच्या बाटल्या भरणे","પાણીની બોટલો ભરવી"],
+D21:["बोतलें साफ करके भरना और पानी की टंकी की जाँच करना","बाटल्या स्वच्छ करून भरणे आणि पाण्याच्या टाकीची तपासणी करणे","બોટલો સાફ કરીને ભરવી અને પાણીની ટાંકી તપાસવી"],
+D22:["टिफिन / लंच लाना","टिफिन / जेवण आणणे","ટિફિન / લંચ લાવવું"],
+D23:["डायरेक्टर केबिन (VIJ) - केवल टेबल की सफाई","डायरेक्टर केबिन (VIJ) - फक्त टेबलची साफसफाई","ડિરેક્ટર કેબિન (VIJ) - ફક્ત ટેબલની સફાઈ"],
+D24:["डायरेक्टर केबिन (AJY) - केवल टेबल की सफाई","डायरेक्टर केबिन (AJY) - फक्त टेबलची साफसफाई","ડિરેક્ટર કેબિન (AJY) - ફક્ત ટેબલની સફાઈ"],
+D25:["कॉन्फ्रेंस रूम - केवल टेबल की सफाई","कॉन्फरन्स रूम - फक्त टेबलची साफसफाई","કોન્ફરન્સ રૂમ - ફક્ત ટેબલની સફાઈ"],
+D26:["सिस्टम (कंप्यूटर) की सफाई - ग्राउंड फ्लोर","सिस्टीम (कॉम्प्युटर) ची साफसफाई - ग्राउंड फ्लोअर","સિસ્ટમ (કમ્પ્યુટર) ની સફાઈ - ગ્રાઉન્ડ ફ્લોર"],
+D32:["सिस्टम (कंप्यूटर) की सफाई - पहली मंज़िल","सिस्टीम (कॉम्प्युटर) ची साफसफाई - पहिला मजला","સિસ્ટમ (કમ્પ્યુટર) ની સફાઈ - પહેલો માળ"],
+D33:["सिस्टम (कंप्यूटर) की सफाई - दूसरी मंज़िल","सिस्टीम (कॉम्प्युटर) ची साफसफाई - दुसरा मजला","સિસ્ટમ (કમ્પ્યુટર) ની સફાઈ - બીજો માળ"],
+D34:["पानी की टंकी का लेवल चेक करना","पाण्याच्या टाकीची पातळी तपासणे","પાણીની ટાંકીનું લેવલ ચેક કરવું"],
+D35:["सुरेश सर के केबिन की सफाई","सुरेश सर यांच्या केबिनची साफसफाई","સુરેશ સરની કેબિનની સફાઈ"],
+D27:["बैंक का काम","बँकेचे काम","બેંકનું કામ"],
+D28:["क्लाइंट विज़िट","क्लायंट भेट","ક્લાયન્ટ વિઝિટ"],
+W01:["खिड़कियों की सफाई","खिडक्यांची साफसफाई","બારીઓની સફાઈ"],
+W02:["पंखों की सफाई","पंख्यांची साफसफाई","પંખાઓની સફાઈ"],
+W03:["सभी फ्लोर के जाले साफ करना","सर्व मजल्यांवरील जाळी काढणे","બધા માળ પરના જાળા સાફ કરવા"],
+W04:["सभी काँच (ग्लास) की सफाई","सर्व काचांची साफसफाई","બધા કાચની સફાઈ"],
+W05:["वॉटर डिस्पेंसर की सफाई","वॉटर डिस्पेन्सरची साफसफाई","વોટર ડિસ્પેન્સરની સફાઈ"],
+W06:["सभी ट्रॉफियों की सफाई","सर्व ट्रॉफींची साफसफाई","બધી ટ્રોફીઓની સફાઈ"],
+W07:["सभी डक्ट की सफाई","सर्व डक्टची साफसफाई","બધા ડક્ટની સફાઈ"],
+W08:["सर्वर रूम की सफाई","सर्व्हर रूमची साफसफाई","સર્વર રૂમની સફાઈ"],
+W09:["वॉशरूम की गहन सफाई","वॉशरूमची सखोल साफसफाई","વોશરૂમની ઊંડી સફાઈ"],
+W22:["पहली मंज़िल - अजय सर के वॉशरूम की सफाई","पहिला मजला - अजय सर यांच्या वॉशरूमची साफसफाई","પહેલો માળ - અજય સરના વોશરૂમની સફાઈ"],
+W23:["दूसरी मंज़िल - सुरेश सर के वॉशरूम की सफाई","दुसरा मजला - सुरेश सर यांच्या वॉशरूमची साफसफाई","બીજો માળ - સુરેશ સરના વોશરૂમની સફાઈ"],
+W10:["सर्वर बॉक्स के ऊपर की सफाई","सर्व्हर बॉक्सच्या वरच्या भागाची साफसफाई","સર્વર બોક્સની ઉપરની સફાઈ"],
+W11:["गैलरी की सफाई","गॅलरीची साफसफाई","ગેલેરીની સફાઈ"],
+W12:["इन्वर्टर रूम की सफाई","इन्व्हर्टर रूमची साफसफाई","ઇન્વર્ટર રૂમની સફાઈ"],
+W13:["डोर मैट धोना","डोअर मॅट धुणे","ડોર મેટ ધોવા"],
+W14:["कुर्सियों की सफाई","खुर्च्यांची साफसफाई","ખુરશીઓની સફાઈ"],
+W15:["ए.सी. फ़िल्टर की सफाई","ए.सी. फिल्टरची साफसफाई","એ.સી. ફિલ્ટરની સફાઈ"],
+W16:["कार्पेट की वैक्यूम सफाई","कार्पेटची व्हॅक्यूम साफसफाई","કાર્પેટની વેક્યુમ સફાઈ"],
+W17:["पैंट्री की गहन सफाई","पँट्रीची सखोल साफसफाई","પેન્ટ્રીની ઊંડી સફાઈ"],
+W18:["स्टोर रूम की सफाई","स्टोअर रूमची साफसफाई","સ્ટોર રૂમની સફાઈ"],
+W19:["खिड़कियाँ 2 घंटे के लिए खुली रखना","खिडक्या 2 तास उघड्या ठेवणे","બારીઓ 2 કલાક માટે ખુલ્લી રાખવી"],
+W20:["सभी दरवाजों की सफाई","सर्व दरवाजांची साफसफाई","બધા દરવાજાની સફાઈ"],
+W21:["नकली (आर्टिफिशियल) पेड़ों की सफाई","कृत्रिम (आर्टिफिशियल) झाडांची साफसफाई","કૃત્રિમ (આર્ટિફિશિયલ) ઝાડની સફાઈ"],
+M01:["पेस्ट कंट्रोल","पेस्ट कंट्रोल","પેસ્ટ કંટ્રોલ"],
+M02:["सभी कार्यालयों का वीडियो बनाना (महीने में एक बार)","सर्व कार्यालयांचा व्हिडिओ बनवणे (महिन्यातून एकदा)","બધી ઓફિસનો વીડિયો બનાવવો (મહિનામાં એક વાર)"]
+};
+
+
+Object.assign(I.en,{owner:"Owner",neterr:"No connection. Please try again.",live:"Live \u00b7 updated {t}",lockout:"Too many wrong attempts. Wait 5 minutes."});
+Object.assign(I.hi,{owner:"मालिक",neterr:"कनेक्शन नहीं है। फिर से कोशिश करें।",live:"लाइव · अपडेट {t}",lockout:"बहुत गलत प्रयास। 5 मिनट रुकें।"});
+Object.assign(I.mr,{owner:"मालक",neterr:"कनेक्शन नाही. पुन्हा प्रयत्न करा.",live:"लाइव्ह · अपडेट {t}",lockout:"खूप चुकीचे प्रयत्न. 5 मिनिटे थांबा."});
+Object.assign(I.gu,{owner:"માલિક",neterr:"કનેક્શન નથી. ફરી પ્રયત્ન કરો.",live:"લાઇવ · અપડેટ {t}",lockout:"ઘણા ખોટા પ્રયત્નો. 5 મિનિટ રાહ જુઓ."});
+
+const LIX={en:0,hi:1,mr:2,gu:3};
+const S={tab:"D",date:"",tok:null,me:null,lang:"en",status:"all",wday:0,data:null,sel:null,err:"",rep:null,login:null,upd:"",busy:false};
+const IST=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
+S.date=IST();
+try{const tk=localStorage.getItem("kedia_hk_tok");if(tk)S.tok=tk;const l=localStorage.getItem("kedia_hk_lang");if(I[l])S.lang=l}catch(e){}
+
+const t_=(k,p)=>{let s=(I[S.lang][k]!==undefined?I[S.lang][k]:I.en[k]);if(p)Object.keys(p).forEach(x=>s=s.split("{"+x+"}").join(p[x]));return s};
+const lix=()=>LIX[S.lang];
+const nmS=id=>S.lang==="en"?id:(NM[id]?NM[id][S.lang]:id);
+const labOf=u=>u.label==="mgr"?" ("+t_("mgr")+")":u.label==="owner"?" ("+t_("owner")+")":u.role==="tl"?" (TL)":"";
+const nmU=u=>nmS(u.id)+labOf(u);
+const dayn=d=>DAYS[S.lang][d];
+const pd=s=>new Date(s+"T00:00:00Z");
+const iso=d=>d.toISOString().slice(0,10);
+const addDays=(s,n)=>{const d=pd(s);d.setUTCDate(d.getUTCDate()+n);return iso(d)};
+const wStart=s=>{const d=pd(s);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return iso(d)};
+const per=(f,s)=>f==="D"?s:f==="W"?wStart(s):s.slice(0,7);
+const fmt=s=>pd(s).toLocaleDateString(LOC[S.lang],{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const fmtM=s=>pd(s).toLocaleDateString(LOC[S.lang],{month:"long",year:"numeric",timeZone:"UTC"});
+const h=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dowMon=s=>((pd(s).getUTCDay()+6)%7)+1;
+const $=id=>document.getElementById(id);
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.x);toast.x=setTimeout(()=>t.classList.remove("on"),2800)}
+const modalOpen=()=>$("modal").classList.contains("on");
+
+/* ---- server calls ---- */
+/* API_URL: the Apps Script web app /exec link. Only needed when this page is hosted outside Google. */
+const API_URL="https://script.google.com/macros/s/AKfycbzwgyH9KmgE5_TU8BGFQZ3-kpezWeK16rpcyNd3jiL0PDnFb9MkfXCBG3g8sw-lEKi7/exec";
+const call=(fn,...a)=>{
+  if(window.google&&google.script&&google.script.run)return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
+  if(!/^https:\/\//.test(API_URL))return Promise.reject(new Error("nourl"));
+  return fetch(API_URL,{method:"POST",body:JSON.stringify({fn:fn,args:a}),redirect:"follow"}).then(r=>r.json());
+};
+async function api(fn,...a){
+  try{
+    const r=await call(fn,...a);
+    if(r&&r.ok===false&&r.err==="auth"){localLogout();return null}
+    return r;
+  }catch(e){toast(t_("neterr"));return null}
+}
+function errMsg(code){return t_(({wrong:"wrong",lockout:"lockout",viewonly:"viewonly",tickonly:"tickonly",locked:"locked",onlytl:"onlytl",short:"short",server:"savefail"})[code]||"savefail")}
+
+/* ---- session ---- */
+const me=()=>S.data?S.data.user:null;
+const isTL=()=>me()&&me().role==="tl";
+const canTickRole=()=>me()&&(me().role==="staff"||me().role==="tl");
+const today=()=>S.data?S.data.today:IST();
+function localLogout(){
+  S.tok=null;S.data=null;S.rep=null;S.sel=null;S.err="";
+  try{localStorage.removeItem("kedia_hk_tok")}catch(e){}
+  $("modal").classList.remove("on");render();
+}
+async function doLogin(){
+  if(S.busy)return;
+  const id=S.sel,pw=($("lpw")||{}).value||"";
+  if(!id){S.err=t_("pick");render();return}
+  S.busy=true;render();
+  const r=await api("login",id,pw);
+  S.busy=false;
+  if(r&&r.ok){
+    S.tok=r.token;S.err="";try{localStorage.setItem("kedia_hk_tok",r.token)}catch(e){}
+    await loadData();
+  }else S.err=r?errMsg(r.err):t_("neterr");
+  render();
+}
+async function loadData(quiet){
+  if(!S.tok)return;
+  const want=S.date;
+  const r=await api("getData",S.tok,want);
+  if(r&&r.ok&&r.date===S.date){S.data=r;S.upd=new Date().toLocaleTimeString(LOC[S.lang],{hour:"2-digit",minute:"2-digit"});quiet?renderLive():render()}
+}
+async function loadReport(){
+  if(!S.tok)return;
+  const r=await api("getReport",S.tok,S.date.slice(0,7));
+  if(r&&r.ok){S.rep=r;if(S.tab==="R")renderReport()}
+}
+
+/* ---- ticks and verification ---- */
+function ticksOf(tid,p){return(S.data?S.data.ticks:[]).filter(x=>x.t===tid&&x.p===p)}
+const stat=l=>!l.length?"pending":l.every(c=>c.v)?"verified":"await";
+const passes=st=>S.status==="all"||(S.status==="pending"&&st==="pending")||(S.status==="done"&&st!=="pending")||(S.status==="await"&&st==="await")||(S.status==="verified"&&st==="verified");
+const canTick=f=>per(f,S.date)===per(f,today());
+
+async function toggleTick(t){
+  if(!canTickRole()){toast(t_("viewonly"));return}
+  if(!canTick(t.f)){toast(t_("tickonly"));return}
+  const p=per(t.f,S.date),id=me().id,key=t.f+"~"+t.id+"~"+p+"~"+id;
+  const mine=S.data.ticks.find(x=>x.k===key);
+  if(mine&&mine.v){toast(t_("locked"));return}
+  if(mine)S.data.ticks=S.data.ticks.filter(x=>x.k!==key);
+  else S.data.ticks.push({k:key,f:t.f,t:t.id,p,e:id,v:false,vb:"",month:p.slice(0,7)});
+  renderLive();
+  const r=await api("toggleTick",S.tok,t.id,S.date);
+  if(r&&r.ok&&r.date===S.date){S.data=r;renderLive()}
+  else{if(r)toast(errMsg(r.err));await loadData(true)}
+}
+async function verifyKeys(keys,val){
+  if(!isTL()){toast(t_("onlytl"));return}
+  if(!keys.length){toast(t_("nothing"));return}
+  S.data.ticks.forEach(x=>{if(keys.includes(x.k)){x.v=val;x.vb=val?me().id:""}});
+  renderLive();
+  const r=await api("verifyKeys",S.tok,keys,val,S.date);
+  if(r&&r.ok&&r.date===S.date){S.data=r;renderLive()}
+  else{if(r)toast(errMsg(r.err));await loadData(true)}
+}
+function verifyTask(t){
+  const l=ticksOf(t.id,per(t.f,S.date));
+  if(!l.length){toast(t_("noticks"));return}
+  const to=!l.every(c=>c.v);
+  verifyKeys(l.filter(c=>c.v!==to).map(c=>c.k),to);
+}
+function verifyAll(){
+  const keys=S.data.ticks.filter(x=>x.f==="D"&&x.p===S.date&&!x.v).map(x=>x.k);
+  verifyKeys(keys,true);
+}
+function toggleChip(k){
+  const c=S.data.ticks.find(x=>x.k===k);if(c)verifyKeys([k],!c.v);
+}
+
+/* ---- password dialogs ---- */
+function openPwd(){
+  let x=`<b style="color:var(--deep)">${h(t_("chg"))}</b>
+  <label class="l" style="margin-top:10px">${h(t_("old"))}</label><input class="fld" type="password" id="p0" autocomplete="off">
+  <label class="l">${h(t_("nw"))}</label><input class="fld" type="password" id="p1" autocomplete="off">
+  <label class="l">${h(t_("conf"))}</label><input class="fld" type="password" id="p2" autocomplete="off">
+  <div class="err" id="perr"></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" data-a="mclose">${h(t_("cancel"))}</button><button class="btn pri" data-a="psave">${h(t_("save"))}</button></div>`;
+  if(isTL()){
+    const staff=S.data.users.filter(u=>u.role==="staff");
+    x+=`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><label class="l">${h(t_("resetT"))}</label><div class="row"><select id="rsel">${staff.map(u=>`<option value="${h(u.id)}">${h(nmS(u.id))}</option>`).join("")}</select><button class="btn gold" data-a="preset">${h(t_("resetB"))}</button></div>`;
+  }
+  $("mbox").innerHTML=x;$("modal").classList.add("on");
+}
+async function savePwd(){
+  const o=$("p0").value,n=$("p1").value,c=$("p2").value,er=$("perr");
+  if(n.length<4){er.textContent=t_("short");return}
+  if(n!==c){er.textContent=t_("nomatch");return}
+  const r=await api("changePassword",S.tok,o,n);
+  if(r&&r.ok){S.tok=r.token;try{localStorage.setItem("kedia_hk_tok",r.token)}catch(e){}$("modal").classList.remove("on");toast(t_("changed"))}
+  else if(r)er.textContent=errMsg(r.err);
+}
+async function resetPwd(){
+  const r=await api("resetPassword",S.tok,$("rsel").value);
+  if(r&&r.ok)toast(t_("resetDone"));else if(r)toast(errMsg(r.err));
+}
+
+/* ---- rendering ---- */
+function langBar(){return `<div class="langs" role="group">${LANGS.map(([k,l])=>`<button data-l="${k}" class="${S.lang===k?"on":""}">${l}</button>`).join("")}</div>`}
+
+function render(){
+  document.documentElement.lang=S.lang;
+  $("h1").textContent=t_("title");$("hsub").textContent=t_("sub");$("foot").textContent="Kedia Advisory · "+t_("title")+" · "+t_("foot");
+  $("banner").innerHTML="";
+  if(!S.tok||!S.data){
+    $("app").style.display="none";
+    const us=S.login?S.login.users:[];
+    let x=`<div class="card login"><div style="margin-bottom:10px">${langBar()}</div><h2>${h(t_("login"))}</h2>`;
+    if(!S.login)x+=`<div class="banner">${h(t_("loading"))}</div>`;
+    x+=`<label class="l">${h(t_("pick"))}</label><div class="who" style="margin-bottom:12px">${us.map(u=>`<button data-u="${h(u.id)}" class="${S.sel===u.id?"on":""}">${h(nmU(u))}</button>`).join("")}</div>
+    <label class="l" for="lpw">${h(t_("pwd"))}</label><input type="password" id="lpw" autocomplete="off">
+    <div class="err">${h(S.err)}</div>
+    <button class="btn pri" style="width:100%" data-a="login" ${S.busy||!S.login?"disabled":""}>${h(S.busy?t_("loading"):t_("signin"))}</button>
+    <div class="hi">${h(t_("defnote"))}</div><div class="note">${h(t_("forgot"))}</div></div>`;
+    $("top").innerHTML=x;return;
+  }
+  $("app").style.display="";
+  $("top").innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><b style="color:var(--deep);font-size:16px">${h(t_("hello",{n:nmU(me())}))}</b><div class="note" id="live">${h(t_("live",{t:S.upd}))}</div></div><div class="row">${langBar()}<button class="btn" data-a="chg">${h(t_("chg"))}</button><button class="btn" data-a="logout">${h(t_("logout"))}</button></div></div>
+  <div class="row" style="margin-top:10px"><div><label class="l">${h(t_("date"))}</label><div class="row" style="gap:6px"><button class="btn" id="prev" aria-label="-1">&lsaquo;</button><input type="date" id="date" value="${S.date}"><button class="btn" id="next" aria-label="+1">&rsaquo;</button><button class="btn" id="today">${h(t_("today"))}</button></div></div></div>
+  <div class="note" style="margin-top:8px">${h(fmt(S.date)+(S.date===today()?t_("tdy"):S.date<today()?t_("past"):t_("fut")))}</div></div>`;
+  $("tabs").innerHTML=[["D","d"],["W","w"],["M","m"],["R","r"]].map(([k,l])=>`<button data-t="${k}" class="${S.tab===k?"on":""}">${h(t_(l))}</button>`).join("");
+  renderFilters();
+  if(S.tab==="R"){renderReport();loadReport()}else renderList();
+}
+function renderLive(){if(S.tab==="R")return;const l=$("live");if(l)l.textContent=t_("live",{t:S.upd});renderList()}
+
+function renderFilters(){
+  if(S.tab==="R"){$("flt").innerHTML="";return}
+  const f=S.tab;
+  let html=`<div class="card"><div class="row" style="justify-content:space-between"><div class="row"><div><label class="l">${h(t_("sf"))}</label><select id="stat">${[["all","sall"],["pending","spend"],["await","sawait"],["done","sdone"],["verified","sver"]].map(([v,l])=>`<option value="${v}" ${S.status===v?"selected":""}>${h(t_(l))}</option>`).join("")}</select></div>`;
+  if(f==="W")html+=`<div><label class="l">${h(t_("wd"))}</label><select id="wd"><option value="0">${h(t_("alld"))}</option>${[1,2,3,4,5,6].map(d=>`<option value="${d}" ${S.wday===d?"selected":""}>${h(dayn(d))}</option>`).join("")}<option value="-1" ${S.wday===-1?"selected":""}>${h(t_("thisd"))}</option>`+`</select></div>`;
+  html+=`</div><div class="row">`;
+  if(f==="D")html+=`<button class="btn" data-a="rep">${h(t_("rep"))}</button>`;
+  if(f==="D"&&isTL())html+=`<button class="btn gold" data-a="vall">${h(t_("vall"))}</button>`;
+  html+=`</div></div></div>`;
+  $("flt").innerHTML=html;
+}
+
+function renderList(){
+  if(S.tab==="R"||!S.data)return;
+  const f=S.tab,p=per(f,S.date),li=lix();
+  const emps=S.data.users.filter(u=>u.role==="staff"||u.role==="tl");
+  const rows=S.data.tasks.filter(t=>t.f===f).map(t=>{const l=ticksOf(t.id,p);return{t,l,st:stat(l)}});
+  const tot=rows.length,done=rows.filter(r=>r.st!=="pending").length,ver=rows.filter(r=>r.st==="verified").length;
+  let html=`<div class="kpis"><div class="kpi"><b>${tot}</b><span>${h(t_("ktot"))}</span></div><div class="kpi"><b>${done}</b><span>${h(t_("kdone"))}</span></div><div class="kpi"><b>${tot-done}</b><span>${h(t_("kpend"))}</span></div><div class="kpi"><b>${ver}</b><span>${h(t_("kver"))}</span></div></div>`;
+  html+=`<div class="emps">`+emps.map(u=>{let a=0,b=0;rows.forEach(r=>r.l.forEach(c=>{if(c.e===u.id){a++;if(c.v)b++}}));return`<div class="emp"><b>${h(nmU(u))}</b>${h(t_("emp",{a,b}))}</div>`}).join("")+`</div>`;
+  if(f==="W")html+=`<div class="note" style="margin:-4px 0 10px">${h(t_("wnote",{d:fmt(wStart(S.date))}))}</div>`;
+  if(f==="M")html+=`<div class="note" style="margin:-4px 0 10px">${h(t_("mnote")+fmtM(S.date))}</div>`;
+  let list=rows.filter(r=>passes(r.st));
+  if(f==="W"){const dn=S.wday===-1?Math.min(dowMon(S.date),6):S.wday;if(dn)list=list.filter(r=>r.t.d===dn)}
+  const ro=!canTick(f)||!canTickRole(),tdy=dowMon(today()),curW=per("W",S.date)===wStart(today());
+  let last="";
+  html+=`<div class="card" style="padding-top:2px">`;
+  if(!list.length)html+=`<p class="note">${h(t_("none"))}</p>`;
+  const tl=isTL();
+  list.forEach(r=>{
+    const g=f==="D"?r.t.g[li]:f==="W"?dayn(r.t.d):"";
+    if(g&&g!==last){html+=`<div class="grp">${h(g)}${f==="W"&&r.t.d===tdy&&curW?h(t_("todaytag")):""}</div>`;last=g}
+    const mine=canTickRole()&&r.l.some(c=>c.e===me().id);
+    let od="";
+    if(f==="W"&&r.st==="pending"&&curW&&r.t.d<tdy)od=`<span class="tag od">${h(t_("od"))}</span>`;
+    else if(f==="W"&&r.st==="pending"&&per("W",S.date)<wStart(today()))od=`<span class="tag od">${h(t_("missed"))}</span>`;
+    html+=`<div class="task"><button class="tick ${mine?"me":""} ${ro?"ro":""} ${r.st==="verified"?"done":""}" data-k="${h(r.t.id)}" aria-label="Tick">${mine?"&#10003;":""}</button><div class="tk"><div class="n">${h(r.t.t[li])}</div><div class="m">${f==="W"?`<span class="tag">${h(t_("due",{d:dayn(r.t.d)}))}</span>`:""}${od}</div></div><div class="tg"><div class="chips">${r.l.map(c=>`<${tl?"button":"span"} class="chip ${c.v?"v":""}" ${tl?`data-v="${h(c.k)}"`:""}>${c.v?"&#10003;&#10003; ":"&#10003; "}${h(nmS(c.e))}</${tl?"button":"span"}>`).join("")}</div>${tl?`<button class="btn vbtn ${r.st==="verified"?"isv":r.st==="await"?"gold":""}" data-vt="${h(r.t.id)}" ${r.st==="pending"?"disabled":""}>${h(r.st==="verified"?t_("verd"):t_("ver"))}</button>`:""}</div></div>`;
+  });
+  html+=`</div>`;
+  $("view").innerHTML=html;
+}
+
+function renderReport(){
+  const r=S.rep;
+  if(!r){$("view").innerHTML=`<div class="banner">${h(t_("loading"))}</div>`;return}
+  const emps=S.data.users.filter(u=>u.role==="staff"||u.role==="tl");
+  const row=u=>{const e=r.emps.find(x=>x.e===u.id)||{D:0,W:0,M:0,v:0};const n=e.D+e.W+e.M;return`<tr><td><b>${h(nmU(u))}</b></td><td>${e.D}</td><td>${e.W}</td><td>${e.M}</td><td>${n}</td><td>${e.v}</td><td>${n?Math.round(e.v*100/n)+"%":"-"}</td></tr>`};
+  let html=`<div class="note" style="margin-bottom:8px">${h(fmtM(r.month+"-01")+" "+t_("mchg"))}</div>`;
+  html+=`<div class="tw"><table><thead><tr><th>${h(t_("e"))}</th><th>${h(t_("dt"))}</th><th>${h(t_("wt"))}</th><th>${h(t_("mt"))}</th><th>${h(t_("tt"))}</th><th>${h(t_("vv"))}</th><th>${h(t_("vp"))}</th></tr></thead><tbody>${emps.map(row).join("")}</tbody></table></div>`;
+  const dr=r.days.map(d=>`<tr><td>${h(fmt(d.p))}</td><td>${d.done} / ${r.nD}</td><td>${r.nD-d.done}</td><td>${d.ver}</td></tr>`).join("");
+  html+=`<div class="tw"><table><thead><tr><th>${h(t_("date"))}</th><th>${h(t_("ddone"))}</th><th>${h(t_("pnd"))}</th><th>${h(t_("vtl"))}</th></tr></thead><tbody>${dr}</tbody></table></div>`;
+  $("view").innerHTML=html;
+}
+
+function dayReport(){
+  const tasks=S.data.tasks.filter(t=>t.f==="D"),li=lix();let done=0,ver=0,pend=[];
+  tasks.forEach(t=>{const l=ticksOf(t.id,S.date);if(l.length){done++;if(l.every(c=>c.v))ver++}else pend.push(t.t[li])});
+  let s=t_("rhead")+"\n"+fmt(S.date)+"\n\n"+t_("rl1",{x:done,N:tasks.length,y:ver})+"\n\n";
+  S.data.users.filter(u=>u.role==="staff"||u.role==="tl").forEach(u=>{let n=0;tasks.forEach(t=>ticksOf(t.id,S.date).forEach(c=>{if(c.e===u.id)n++}));s+=t_("rl2",{e:nmS(u.id),n})+"\n"});
+  s+="\n"+t_("rl3",{k:pend.length})+"\n"+(pend.length?pend.map(x=>"- "+x).join("\n"):t_("rnone"));
+  return s;
+}
+function openRep(){
+  $("mbox").innerHTML=`<b style="color:var(--deep)">${h(t_("rtitle"))}</b><textarea id="rep" readonly style="width:100%;height:260px;font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px"></textarea><div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn" data-a="rcopy">${h(t_("copy"))}</button><button class="btn pri" data-a="mclose">${h(t_("close"))}</button></div>`;
+  $("rep").value=dayReport();$("modal").classList.add("on");
+}
+
+/* ---- events ---- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const a=b.dataset.a;
+  if(b.dataset.l){S.lang=b.dataset.l;try{localStorage.setItem("kedia_hk_lang",S.lang)}catch(x){}render();return}
+  if(b.dataset.u){S.sel=b.dataset.u;S.err="";render();return}
+  if(a==="login"){doLogin();return}
+  if(a==="logout"){localLogout();return}
+  if(a==="chg"){openPwd();return}
+  if(a==="psave"){savePwd();return}
+  if(a==="preset"){resetPwd();return}
+  if(a==="mclose"){$("modal").classList.remove("on");return}
+  if(a==="rep"){openRep();return}
+  if(a==="vall"){verifyAll();return}
+  if(a==="rcopy"){const t=$("rep");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast(t_("copied")),()=>{})}catch(x){try{document.execCommand("copy");toast(t_("copied"))}catch(y){}}return}
+  if(b.dataset.t){S.tab=b.dataset.t;render();return}
+  if(b.dataset.k){toggleTick(S.data.tasks.find(t=>t.id===b.dataset.k));return}
+  if(b.dataset.vt){verifyTask(S.data.tasks.find(t=>t.id===b.dataset.vt));return}
+  if(b.dataset.v){toggleChip(b.dataset.v);return}
+  const move=n=>{S.date=addDays(S.date,n);loadData()};
+  if(b.id==="prev"){move(-1);return}
+  if(b.id==="next"){move(1);return}
+  if(b.id==="today"){S.date=today();loadData();return}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="lpw")doLogin()});
+document.addEventListener("change",e=>{
+  if(e.target.id==="date"&&e.target.value){S.date=e.target.value;loadData()}
+  if(e.target.id==="stat"){S.status=e.target.value;renderList()}
+  if(e.target.id==="wd"){S.wday=parseInt(e.target.value,10);renderList()}
+});
+/* live refresh: pull everyone's latest ticks every 15 seconds */
+setInterval(()=>{if(S.tok&&S.data&&!document.hidden&&!modalOpen()){loadData(true);if(S.tab==="R")loadReport()}},15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.tok&&S.data)loadData(true)});
+
+render();
+(async()=>{
+  const li=await api("loginInfo");if(li&&li.ok)S.login=li;
+  if(S.tok)await loadData();
+  render();
+})();
+
+</script>
+</body>
+</html>
