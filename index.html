@@ -1,0 +1,450 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B3B3C">
+<title>Kedia Housekeeping MIS</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10292A;--teal:#0B3B3C;--leaf:#0F7B6C;--mint:#E3F3EE;--page:#F2F6F5;--sun:#FFC233;--sunbg:#FFF2CF;--sunink:#6B4B00;--coral:#C2412D;--coralbg:#FDE8E4;--mute:#5A6F70;--line:#DCE7E4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 Poppins,'Hind Vadodara','Noto Sans Devanagari','Noto Sans Gujarati',system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hide{display:none!important}
+.logo{display:block;border-radius:10px}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600;background:var(--mint);color:var(--teal)}
+.btn.pri{background:var(--leaf);color:#fff}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff45}
+.btn.small{min-height:36px;padding:6px 12px;font-size:13px}
+.field{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;margin:4px 0 12px;font-size:16px}
+label{font-size:12.5px;color:var(--mute);font-weight:500}
+.err{color:var(--coral);font-weight:600;min-height:22px;font-size:13.5px}
+/* login */
+#login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.hero{background:var(--teal);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:22px;position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:34px;line-height:1.2;font-weight:700;max-width:12em}
+.hero p{margin:0;color:#B9D8D2;max-width:30em}
+.hero svg{width:100%;max-width:360px}
+.side{display:flex;align-items:center;justify-content:center;padding:28px}
+.box{width:100%;max-width:400px}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+.person{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;font-weight:500}
+.person.on{border-color:var(--leaf);background:var(--mint);box-shadow:0 0 0 2px var(--leaf) inset}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:16px;flex:none}
+.role{font-size:10.5px;color:var(--mute);font-weight:400}
+.langs{display:flex;gap:4px;flex-wrap:wrap}
+.langs button{border:0;background:transparent;border-radius:20px;padding:6px 12px;font-size:13px;color:var(--mute)}
+.langs button.on{background:var(--teal);color:#fff}
+/* app */
+header{background:var(--teal);color:#fff;padding:12px 16px 58px}
+.wrap{max-width:1040px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top .grow{flex:1;min-width:120px}
+.top h2{margin:0;font-size:17px;font-weight:600}
+.sync{font-size:12px;color:#B9D8D2;display:flex;align-items:center;gap:6px}
+.sync i{width:8px;height:8px;border-radius:50%;background:#4ADE9B;display:inline-block}
+.sync.off i{background:var(--sun)}
+main{padding:0 14px 110px;margin-top:-42px}
+.card{background:#fff;border-radius:18px;box-shadow:0 6px 22px #0B3B3C12;padding:14px 16px;margin-bottom:12px}
+.datebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.datebar input,.datebar select,select{border:1.5px solid var(--line);border-radius:12px;min-height:42px;padding:6px 10px;background:#fff}
+.note{font-size:12.5px;color:var(--mute)}
+.summary{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--leaf) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring b{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:17px}
+.stats{display:flex;gap:8px;flex:1;min-width:210px}
+.stat{flex:1;background:var(--page);border-radius:14px;padding:10px;font-size:12px;color:var(--mute)}
+.stat b{display:block;font-size:22px;color:var(--ink)}
+.grp{font-size:13px;font-weight:600;color:var(--leaf);margin:18px 4px 8px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.task{background:#fff;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:flex-start;border:1.5px solid transparent;text-align:left}
+.task.mine{background:var(--mint);border-color:#9FD3C5}
+.tick{width:40px;height:40px;border-radius:13px;border:2px solid var(--leaf);background:#fff;color:#fff;flex:none;display:grid;place-items:center;font-size:21px;font-weight:700;padding:0}
+.mine .tick{background:var(--leaf)}
+.tick:disabled{border-color:#B9CAC6}
+.tk{flex:1;min-width:0}
+.tk .n{font-weight:500}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.chip{border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600;background:var(--sunbg);color:var(--sunink);white-space:nowrap}
+.chip.v{background:#D5F0DF;color:#14603A}
+.chip.own{background:#E6ECEB;color:var(--mute)}
+.chip.late{background:var(--coralbg);color:var(--coral)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.vrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.vrow:last-child{border:0}
+.vrow .tk{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mute);font-weight:500;padding:6px 8px;border-bottom:2px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:150px;border:0;background:none;border-radius:14px;padding:8px 2px;font-size:12.5px;font-weight:600;color:var(--mute);position:relative}
+nav button.on{background:var(--teal);color:#fff}
+.badge{position:absolute;top:-6px;right:0;background:var(--coral);color:#fff;border-radius:10px;font-size:10.5px;padding:0 6px}
+#modal{position:fixed;inset:0;background:#0B3B3C99;display:grid;place-items:center;padding:16px;z-index:10}
+#modal .box{background:#fff;border-radius:20px;padding:18px;max-height:90vh;overflow:auto}
+#modal textarea{width:100%;height:250px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:13px/1.5 inherit}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:13.5px;max-width:90vw;z-index:11}
+@media(max-width:760px){
+  #login{grid-template-columns:1fr;align-content:start}
+  .hero{padding:22px 20px;gap:10px;justify-content:flex-start}
+  .hero h1{font-size:22px}.hero svg,.hero p{display:none}
+  .list{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="login" class="hide"></div>
+<div id="app" class="hide">
+  <header><div class="wrap" id="head"></div></header>
+  <main class="wrap" id="main"></main>
+  <nav id="nav"></nav>
+</div>
+<div id="modal" class="hide"><div class="box" id="mbox"></div></div>
+<div id="toast" class="hide" role="status"></div>
+
+<script>
+/* Leave empty when this file is served by Apps Script.
+   If you host this file elsewhere (GitHub Pages, Netlify, your website), paste the web app URL ending in /exec. */
+var API_URL = 'https://script.google.com/macros/s/AKfycbzFCtqW_avVA4FfkCr1-kt7ZzmufkMx-DfJKNnwhiyZA8EzK8UnzNyVj0T-N3NT0yYlog/exec';
+
+var LOGO = 'data:image/png;base64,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';
+var CATS = {"en":["Opening","Floors and common areas","Washrooms - Ground floor","Washrooms - First floor - Gents","Washrooms - First floor - Ladies","Washrooms - Second floor","Kitchen, pantry and tea","Cabins and rooms","System cleaning","Errands"],"hi":["शुरुआत","फ़्लोर और सामान्य क्षेत्र","वॉशरूम - ग्राउंड फ्लोर","वॉशरूम - पहली मंज़िल - जेंट्स","वॉशरूम - पहली मंज़िल - लेडीज़","वॉशरूम - दूसरी मंज़िल","किचन, पैंट्री और चाय","केबिन और कमरे","सिस्टम की सफाई","बाहर के काम"],"mr":["सुरुवात","मजले आणि सामायिक जागा","वॉशरूम - ग्राउंड फ्लोअर","वॉशरूम - पहिला मजला - जेंट्स","वॉशरूम - पहिला मजला - लेडीज","वॉशरूम - दुसरा मजला","किचन, पँट्री आणि चहा","केबिन आणि खोल्या","सिस्टीमची साफसफाई","बाहेरची कामे"],"gu":["શરૂઆત","ફ્લોર અને સામાન્ય જગ્યા","વોશરૂમ - ગ્રાઉન્ડ ફ્લોર","વોશરૂમ - પહેલો માળ - જેન્ટ્સ","વોશરૂમ - પહેલો માળ - લેડીઝ","વોશરૂમ - બીજો માળ","કિચન, પેન્ટ્રી અને ચા","કેબિન અને રૂમ","સિસ્ટમની સફાઈ","બહારનાં કામ"]};
+var L = {"en":{"title":"Housekeeping Task MIS","sub":"Tick each task when it is done. The TL checks and verifies it.","pick":"Tap your name","pwd":"Password","signin":"Sign in","help":"First password is 1234. Please change it after signing in. Forgot it? Ask the TL.","staff":"Staff","tl":"Team Leader","mgr":"Manager","loading":"Loading...","daily":"Daily","weekly":"Weekly","monthly":"Monthly","verify":"Verify","live":"Live","report":"Report","account":"Account","hello":"Hello, {n}","liveNow":"Updates automatically","net":"No connection. Check your internet.","today":"Today","past":"past date","date":"Date","done":"Done","pending":"Pending","verified":"Verified","filter":"Status filter","f_all":"All tasks","f_pending":"Pending","f_await":"Waiting for TL","f_verified":"Verified","alldays":"All days","late":"Overdue","none":"No tasks to show.","weekof":"Week of","waiting":"ticks waiting for verification (all dates)","vall":"Verify all","allclear":"Nothing is waiting. All ticks are verified.","vthese":"Verify these","at":"at","vbtn":"Verify","vdone":"Already verified","undo":"Undo","emp":"{a} ticked · {b} verified","latest":"Latest updates","copyday":"Day report for WhatsApp","chg":"Change password","old":"Current password","nw":"New password (min 4)","conf":"New password again","save":"Save password","resetT":"Reset a password to 1234","resetB":"Reset","resetDone":"Password reset to 1234","close":"Close","logout":"Logout","changed":"Password changed","nomatch":"Passwords do not match","short":"Password needs at least 4 characters","copy":"Copy","copied":"Copied","confirmAll":"Verify all {n} ticks?","alltasks":"All tasks and TL check","vby":"Verified by {n}","own":"TL's own task","notdone":"Not done","wrong":"Wrong password","locked_out":"Too many wrong tries. Wait 5 minutes.","session":"Please sign in again.","denied":"You are not allowed to do this.","period":"Only today, this week or this month can be ticked.","verified_locked":"The TL has verified it. Ask the TL to undo first.","bad":"Something is not right. Reload the page.","server":"Could not save. Try again."},"hi":{"title":"हाउसकीपिंग टास्क MIS","sub":"काम पूरा होने पर टिक करें। TL जाँच करेगी।","pick":"अपना नाम चुनें","pwd":"पासवर्ड","signin":"लॉगिन करें","help":"पहला पासवर्ड 1234 है। लॉगिन के बाद बदल लें। भूल गए? TL से कहें।","staff":"स्टाफ","tl":"टीम लीडर","mgr":"मैनेजर","loading":"लोड हो रहा है...","daily":"दैनिक","weekly":"साप्ताहिक","monthly":"मासिक","verify":"जाँचें","live":"लाइव","report":"रिपोर्ट","account":"खाता","hello":"नमस्ते, {n}","liveNow":"अपने-आप अपडेट होता है","net":"कनेक्शन नहीं है। इंटरनेट जाँचें।","today":"आज","past":"बीती तारीख","date":"तारीख","done":"पूरे","pending":"बाकी","verified":"जाँचे गए","filter":"स्थिति फ़िल्टर","f_all":"सभी कार्य","f_pending":"बाकी","f_await":"TL की जाँच बाकी","f_verified":"जाँचे गए","alldays":"सभी दिन","late":"देर हो गई","none":"कोई कार्य नहीं।","weekof":"सप्ताह","waiting":"टिक जाँच के लिए बाकी (सभी तारीख)","vall":"सभी जाँचें","allclear":"कुछ बाकी नहीं। सभी टिक जाँचे गए।","vthese":"इन्हें जाँचें","at":"समय","vbtn":"जाँचें","vdone":"जाँचे जा चुके","undo":"वापस लें","emp":"{a} टिक · {b} जाँचे गए","latest":"ताज़ा अपडेट","copyday":"WhatsApp के लिए दिन की रिपोर्ट","chg":"पासवर्ड बदलें","old":"मौजूदा पासवर्ड","nw":"नया पासवर्ड (कम से कम 4)","conf":"नया पासवर्ड दोबारा","save":"पासवर्ड सेव करें","resetT":"किसी का पासवर्ड 1234 करें","resetB":"रीसेट","resetDone":"पासवर्ड 1234 हो गया","close":"बंद करें","logout":"लॉगआउट","changed":"पासवर्ड बदल गया","nomatch":"पासवर्ड मेल नहीं खाते","short":"पासवर्ड कम से कम 4 अक्षर का हो","copy":"कॉपी करें","copied":"कॉपी हो गया","confirmAll":"सभी {n} टिक जाँचे हुए मानें?","alltasks":"सभी कार्य और TL जाँच","vby":"{n} ने जाँचा","own":"TL का अपना कार्य","notdone":"नहीं हुआ","wrong":"गलत पासवर्ड","locked_out":"बहुत बार गलत। 5 मिनट रुकें।","session":"कृपया दोबारा लॉगिन करें।","denied":"आपको इसकी अनुमति नहीं है।","period":"केवल आज, इस सप्ताह या महीने का टिक हो सकता है।","verified_locked":"TL ने जाँच लिया है। पहले TL से वापस करवाएँ।","bad":"कुछ गड़बड़ है। पेज दोबारा खोलें।","server":"सेव नहीं हुआ। दोबारा करें।"},"mr":{"title":"हाऊसकीपिंग टास्क MIS","sub":"काम झाल्यावर टिक करा. TL तपासेल.","pick":"तुमचे नाव निवडा","pwd":"पासवर्ड","signin":"लॉगिन करा","help":"पहिला पासवर्ड 1234 आहे. लॉगिननंतर बदला. विसरलात? TL ला सांगा.","staff":"स्टाफ","tl":"टीम लीडर","mgr":"मॅनेजर","loading":"लोड होत आहे...","daily":"दैनंदिन","weekly":"साप्ताहिक","monthly":"मासिक","verify":"तपासा","live":"लाइव्ह","report":"अहवाल","account":"खाते","hello":"नमस्कार, {n}","liveNow":"आपोआप अपडेट होते","net":"कनेक्शन नाही. इंटरनेट तपासा.","today":"आज","past":"मागील तारीख","date":"तारीख","done":"पूर्ण","pending":"बाकी","verified":"तपासलेली","filter":"स्थिती फिल्टर","f_all":"सर्व कामे","f_pending":"बाकी","f_await":"TL तपासणी बाकी","f_verified":"तपासलेली","alldays":"सर्व दिवस","late":"उशीर झाला","none":"कोणतेही काम नाही.","weekof":"आठवडा","waiting":"टिक तपासणीसाठी बाकी (सर्व तारखा)","vall":"सर्व तपासा","allclear":"काही बाकी नाही. सर्व टिक तपासले.","vthese":"हे तपासा","at":"वेळ","vbtn":"तपासा","vdone":"तपासून झालेली","undo":"परत घ्या","emp":"{a} टिक · {b} तपासले","latest":"ताजे अपडेट","copyday":"WhatsApp साठी दिवसाचा अहवाल","chg":"पासवर्ड बदला","old":"सध्याचा पासवर्ड","nw":"नवीन पासवर्ड (किमान 4)","conf":"नवीन पासवर्ड पुन्हा","save":"पासवर्ड सेव्ह करा","resetT":"कोणाचाही पासवर्ड 1234 करा","resetB":"रीसेट","resetDone":"पासवर्ड 1234 झाला","close":"बंद करा","logout":"लॉगआउट","changed":"पासवर्ड बदलला","nomatch":"पासवर्ड जुळत नाहीत","short":"पासवर्ड किमान 4 अक्षरांचा हवा","copy":"कॉपी करा","copied":"कॉपी झाले","confirmAll":"सर्व {n} टिक तपासले म्हणून नोंदवायचे?","alltasks":"सर्व कामे आणि TL तपासणी","vby":"{n} ने तपासले","own":"TL चे स्वतःचे काम","notdone":"झाले नाही","wrong":"चुकीचा पासवर्ड","locked_out":"खूप वेळा चूक. 5 मिनिटे थांबा.","session":"कृपया पुन्हा लॉगिन करा.","denied":"तुम्हाला याची परवानगी नाही.","period":"फक्त आज, या आठवड्याचे किंवा महिन्याचे टिक करता येते.","verified_locked":"TL ने तपासले आहे. आधी TL ला परत घ्यायला सांगा.","bad":"काहीतरी चुकले. पेज पुन्हा उघडा.","server":"सेव्ह झाले नाही. पुन्हा करा."},"gu":{"title":"હાઉસકીપિંગ ટાસ્ક MIS","sub":"કામ પૂરું થાય ત્યારે ટિક કરો. TL ચકાસશે.","pick":"તમારું નામ પસંદ કરો","pwd":"પાસવર્ડ","signin":"લૉગિન કરો","help":"પહેલો પાસવર્ડ 1234 છે. લૉગિન પછી બદલો. ભૂલી ગયા? TL ને કહો.","staff":"સ્ટાફ","tl":"ટીમ લીડર","mgr":"મેનેજર","loading":"લોડ થઈ રહ્યું છે...","daily":"દૈનિક","weekly":"સાપ્તાહિક","monthly":"માસિક","verify":"ચકાસો","live":"લાઇવ","report":"રિપોર્ટ","account":"ખાતું","hello":"નમસ્તે, {n}","liveNow":"આપમેળે અપડેટ થાય છે","net":"કનેક્શન નથી. ઇન્ટરનેટ તપાસો.","today":"આજ","past":"ગઈ તારીખ","date":"તારીખ","done":"પૂર્ણ","pending":"બાકી","verified":"ચકાસેલા","filter":"સ્ટેટસ ફિલ્ટર","f_all":"બધાં કામ","f_pending":"બાકી","f_await":"TL ચકાસણી બાકી","f_verified":"ચકાસેલા","alldays":"બધા દિવસ","late":"મોડું થયું","none":"કોઈ કામ નથી.","weekof":"અઠવાડિયું","waiting":"ટિક ચકાસણી માટે બાકી (બધી તારીખ)","vall":"બધું ચકાસો","allclear":"કંઈ બાકી નથી. બધા ટિક ચકાસ્યા.","vthese":"આ ચકાસો","at":"સમય","vbtn":"ચકાસો","vdone":"ચકાસાઈ ગયેલા","undo":"પાછું લો","emp":"{a} ટિક · {b} ચકાસ્યા","latest":"તાજા અપડેટ","copyday":"WhatsApp માટે દિવસનો રિપોર્ટ","chg":"પાસવર્ડ બદલો","old":"હાલનો પાસવર્ડ","nw":"નવો પાસવર્ડ (ઓછામાં ઓછા 4)","conf":"નવો પાસવર્ડ ફરીથી","save":"પાસવર્ડ સેવ કરો","resetT":"કોઈનો પાસવર્ડ 1234 કરો","resetB":"રીસેટ","resetDone":"પાસવર્ડ 1234 થયો","close":"બંધ કરો","logout":"લૉગઆઉટ","changed":"પાસવર્ડ બદલાઈ ગયો","nomatch":"પાસવર્ડ મેળ ખાતા નથી","short":"પાસવર્ડ ઓછામાં ઓછા 4 અક્ષરનો હોય","copy":"કોપી કરો","copied":"કોપી થયું","confirmAll":"બધા {n} ટિક ચકાસેલા ગણવા?","alltasks":"બધાં કામ અને TL ચકાસણી","vby":"{n} એ ચકાસ્યું","own":"TL નું પોતાનું કામ","notdone":"થયું નથી","wrong":"ખોટો પાસવર્ડ","locked_out":"ઘણી વાર ખોટું. 5 મિનિટ રાહ જુઓ.","session":"કૃપા કરીને ફરી લૉગિન કરો.","denied":"તમને આની પરવાનગી નથી.","period":"ફક્ત આજ, આ અઠવાડિયા કે મહિનાનું ટિક થઈ શકે.","verified_locked":"TL એ ચકાસ્યું છે. પહેલા TL પાસે પાછું લેવડાવો.","bad":"કંઈક ખોટું છે. પેજ ફરી ખોલો.","server":"સેવ ન થયું. ફરી કરો."}};
+var LANGS = [['en','English'],['hi','हिन्दी'],['mr','मराठी'],['gu','ગુજરાતી']];
+var LOC = {en:'en-IN',hi:'hi-IN',mr:'mr-IN',gu:'gu-IN'};
+var COLORS = ['#0F7B6C','#C2412D','#7A4FA3','#B7791F','#2F6690','#3F6B35'];
+var POLL_MS = 8000;
+
+var S = {lang:'en', token:'', me:null, users:[], sel:'', err:'', tab:'D', date:'', follow:true,
+         status:'all', wday:0, d:null, ver:'', seq:0, applied:0, inflight:false, online:true, busy:{}};
+
+function $(id){return document.getElementById(id)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){return ''}}
+function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function t(k,p){var s=(L[S.lang]&&L[S.lang][k])||L.en[k]||k;if(p)Object.keys(p).forEach(function(x){s=s.split('{'+x+'}').join(p[x])});return s}
+function toast(m){var e=$('toast');e.textContent=m;e.classList.remove('hide');clearTimeout(toast.x);toast.x=setTimeout(function(){e.classList.add('hide')},3000)}
+
+/* ---------- server ---------- */
+function call(req){
+  req.token=S.token;
+  return new Promise(function(ok,fail){
+    if(API_URL){
+      // text/plain and no cookies: works whatever Google accounts are signed in on the phone.
+      fetch(API_URL,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(req)})
+        .then(function(r){return r.json()}).then(ok,fail);
+    }else if(window.google&&google.script){
+      google.script.run.withSuccessHandler(ok).withFailureHandler(fail).api(req);
+    }else fail(new Error('no server'));
+  });
+}
+function fail(r){
+  if(r&&r.error==='session'){logout();S.err=t('session');renderLogin();return}
+  toast(t(r&&r.error?r.error:'net'));
+}
+
+function refresh(force){
+  if(!S.token||(S.inflight&&!force))return Promise.resolve();
+  var seq=++S.seq;S.inflight=true;
+  return call({action:'data',date:S.follow?'':S.date,ver:force?'':S.ver}).then(function(r){
+    S.inflight=false;
+    if(!S.token||seq<S.applied)return;
+    S.applied=seq;
+    if(!r.ok){fail(r);return}
+    var was=S.online;S.online=true;
+    if(r.same){if(!was)renderHead();return}
+    S.d=r;S.ver=r.ver;S.me=r.me;S.users=r.users;S.date=r.date;
+    render();
+  },function(){S.inflight=false;S.online=false;if(S.d)renderHead();else toast(t('net'))});
+}
+setInterval(function(){if(!document.hidden)refresh()},POLL_MS);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
+
+/* ---------- dates and names ---------- */
+function pd(s){return new Date(s+'T00:00:00Z')}
+function addDays(s,n){var d=pd(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function period(f,s){if(f==='D')return s;if(f==='M')return s.slice(0,7);var d=pd(s);return addDays(s,-((d.getUTCDay()+6)%7))}
+function dow(s){return((pd(s).getUTCDay()+6)%7)+1}
+function fmt(s,o){return pd(s.length===7?s+'-01':s).toLocaleDateString(LOC[S.lang],Object.assign({timeZone:'UTC'},o||{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}
+function fmtPer(x){return x.f==='M'?fmt(x.per,{month:'short',year:'numeric'}):(x.f==='W'?t('weekof')+' ':'')+fmt(x.per,{day:'numeric',month:'short'})}
+function dayName(d){return fmt(addDays('2026-01-04',d),{weekday:'long'})}
+function userOf(n){return S.users.filter(function(u){return u.name===n})[0]}
+function nm(n){var u=userOf(n);return(S.lang!=='en'&&u&&u.local&&u.local[S.lang])||n}
+function avatar(n){var i=S.users.map(function(u){return u.name}).indexOf(n);return '<span class="av" style="background:'+COLORS[(i<0?0:i)%COLORS.length]+'">'+h(nm(n).charAt(0))+'</span>'}
+function roleName(r){return r==='TL'?t('tl'):r==='MANAGER'?t('mgr'):t('staff')}
+function taskOf(id){return S.d.tasks.filter(function(x){return x.id===id})[0]}
+function taskName(x){return x?(x.n[S.lang]||x.n.en):''}
+function workers(){return S.users.filter(function(u){return u.role!=='MANAGER'})}
+function langBar(){return '<div class="langs">'+LANGS.map(function(l){return '<button data-lang="'+l[0]+'" class="'+(S.lang===l[0]?'on':'')+'">'+l[1]+'</button>'}).join('')+'</div>'}
+
+/* ---------- login ---------- */
+var ART='<svg viewBox="0 0 360 190" aria-hidden="true"><rect x="20" y="20" width="190" height="150" rx="20" fill="#fff" opacity=".08"/><g fill="none" stroke-linecap="round" stroke-width="9"><path d="M46 58l9 9 17-19" stroke="#FFC233"/><path d="M92 58h90" stroke="#B9D8D2"/><path d="M46 98l9 9 17-19" stroke="#FFC233"/><path d="M92 98h68" stroke="#B9D8D2"/><path d="M50 138h16M92 138h80" stroke="#ffffff55"/></g><path d="M300 22l-30 92" stroke="#FFC233" stroke-width="10" stroke-linecap="round"/><path d="M250 108l44 14 6 48q-40 6-76-14z" fill="#4ADE9B"/><path d="M248 130l-10 30M266 136l-6 32M284 142v28" stroke="#0B3B3C" stroke-width="4" stroke-linecap="round"/></svg>';
+
+function renderLogin(){
+  $('app').classList.add('hide');$('login').classList.remove('hide');document.documentElement.lang=S.lang;
+  var pw=$('pw')?$('pw').value:'';
+  $('login').innerHTML='<div class="hero"><img class="logo" src="'+LOGO+'" alt="Kedia Advisory" width="190"><h1>'+h(t('title'))+'</h1><p>'+h(t('sub'))+'</p>'+ART+'</div>'+
+    '<div class="side"><div class="box">'+langBar()+'<h2>'+h(t('pick'))+'</h2><div class="names">'+
+    (S.users.length?S.users.map(function(u){return '<button class="person '+(S.sel===u.name?'on':'')+'" data-user="'+h(u.name)+'">'+avatar(u.name)+'<span>'+h(nm(u.name))+'</span><span class="role">'+h(roleName(u.role))+'</span></button>'}).join(''):'<span class="note">'+h(t('loading'))+'</span>')+
+    '</div><form id="loginForm"><label for="pw">'+h(t('pwd'))+'</label><input class="field" type="password" id="pw" autocomplete="off">'+
+    '<div class="err">'+h(S.err)+'</div><button class="btn pri" style="width:100%" id="go">'+h(t('signin'))+'</button></form>'+
+    '<p class="note">'+h(t('help'))+'</p></div></div>';
+  $('pw').value=pw;
+}
+function doLogin(){
+  if(!S.sel){S.err=t('pick');renderLogin();return}
+  var pw=$('pw').value;$('go').disabled=true;
+  call({action:'login',name:S.sel,password:pw}).then(function(r){
+    if(!r.ok){S.err=t(r.error);renderLogin();return}
+    S.token=r.token;S.me=r.me;S.err='';store('hk_token',r.token);start();
+  },function(){S.err=t('net');renderLogin()});
+}
+function start(){
+  S.d=null;S.ver='';S.follow=true;S.applied=0;S.inflight=false;
+  S.tab=S.me&&S.me.role==='TL'?'V':S.me&&S.me.role==='MANAGER'?'L':'D';
+  $('login').classList.add('hide');$('app').classList.remove('hide');
+  $('head').innerHTML='';$('nav').innerHTML='';$('main').innerHTML='<div class="card">'+h(t('loading'))+'</div>';
+  refresh(true);
+}
+function logout(){
+  S.token='';S.me=null;S.d=null;S.sel='';S.err='';store('hk_token','');
+  closeModal();renderLogin();loadNames();
+}
+function loadNames(){
+  call({action:'names'}).then(function(r){if(r.ok){S.users=r.users;if(!S.token)renderLogin()}},function(){S.err=t('net');if(!S.token)renderLogin()});
+}
+
+/* ---------- app ---------- */
+function tickMap(){var m={};S.d.ticks.forEach(function(x){var k=x.tid+'~'+x.per;(m[k]=m[k]||[]).push(x)});return m}
+
+function render(){
+  if(!S.d)return;
+  document.documentElement.lang=S.lang;
+  var boss=S.me.role!=='STAFF';
+  if(!boss&&(S.tab==='V'||S.tab==='L'))S.tab='D';
+  renderHead();
+  var tabs=[['D','daily'],['W','weekly'],['M','monthly']];
+  if(boss)tabs.unshift(S.me.role==='TL'?['V','verify']:['L','live']);
+  tabs.push(['R','report']);
+  if(S.me.role==='TL')tabs.splice(4,0,['L','live']);
+  $('nav').innerHTML=tabs.map(function(x){
+    var n=x[0]==='V'&&S.d.queue.length?'<span class="badge">'+S.d.queue.length+'</span>':'';
+    return '<button data-tab="'+x[0]+'" class="'+(S.tab===x[0]?'on':'')+'">'+h(t(x[1]))+n+'</button>'}).join('');
+  var y=window.scrollY;
+  $('main').innerHTML=S.tab==='V'?viewVerify():S.tab==='L'?viewLive():S.tab==='R'?viewReport():viewTasks(S.tab);
+  window.scrollTo(0,y);
+}
+function renderHead(){
+  if(!S.me||!S.d)return;
+  $('head').innerHTML='<div class="top"><img class="logo" src="'+LOGO+'" alt="Kedia Advisory" width="112">'+
+    '<div class="grow"><h2>'+h(t('hello',{n:nm(S.me.name)}))+'</h2><div class="sync '+(S.online?'':'off')+'"><i></i>'+h(S.online?t('liveNow'):t('net'))+'</div></div>'+
+    '<button class="btn ghost small" data-act="account">'+h(t('account'))+'</button></div>';
+}
+function dateBar(){
+  var d=S.date,today=S.d.today;
+  return '<div class="card"><div class="datebar"><button class="btn" data-act="prev" aria-label="Previous day">&lsaquo;</button><input type="date" id="date" value="'+d+'" max="'+today+'"><button class="btn" data-act="next" aria-label="Next day" '+(d>=today?'disabled':'')+'>&rsaquo;</button><button class="btn" data-act="today">'+h(t('today'))+'</button></div>'+
+    '<div class="note" style="margin-top:6px">'+h(fmt(d))+(d<today?' · '+h(t('past')):'')+'</div></div>';
+}
+function summary(total,done,ver){
+  var p=total?Math.round(done*100/total):0;
+  return '<div class="card summary"><div class="ring" style="--p:'+p+'"><b>'+p+'%</b></div><div class="stats"><div class="stat"><b>'+done+'/'+total+'</b>'+h(t('done'))+'</div><div class="stat"><b>'+(total-done)+'</b>'+h(t('pending'))+'</div><div class="stat"><b>'+ver+'</b>'+h(t('verified'))+'</div></div></div>';
+}
+function chip(x){return '<span class="chip '+(x.v?'v':'')+'">'+(x.v?'✓✓ ':'✓ ')+h(nm(x.emp))+'</span>'}
+function isTL(n){var u=userOf(n);return !!u&&u.role==='TL'}
+/* The TL's own ticks are never verified by her, so they do not count as waiting. */
+function stateOf(l){
+  if(!l.length)return 'pending';
+  var o=l.filter(function(x){return !isTL(x.emp)});
+  if(!o.length)return 'own';
+  return o.every(function(x){return x.v})?'verified':'await';
+}
+function statusSelect(){return '<select id="status" aria-label="'+h(t('filter'))+'">'+['all','pending','await','verified'].map(function(v){return '<option value="'+v+'" '+(S.status===v?'selected':'')+'>'+h(t('f_'+v))+'</option>'}).join('')+'</select>'}
+function mark(x){
+  if(x.v)return '<span class="chip v">✓✓ '+h(t('vby',{n:nm(x.vb)}))+(x.vat?' · '+h(x.vat.slice(11)):'')+'</span>';
+  if(isTL(x.emp))return '<span class="chip own">'+h(t('own'))+'</span>';
+  return '<span class="chip">'+h(t('f_await'))+'</span>';
+}
+/* Every task with who did it and whether the TL has verified it. */
+function allTasks(){
+  var m=tickMap(),out='<div class="row between" style="margin:18px 2px 0"><b>'+h(t('alltasks'))+'</b>'+statusSelect()+'</div>';
+  [['D','daily'],['W','weekly'],['M','monthly']].forEach(function(g){
+    var per=period(g[0],S.date),body='';
+    S.d.tasks.filter(function(x){return x.f===g[0]}).forEach(function(x){
+      var l=m[x.id+'~'+per]||[];
+      if(S.status!=='all'&&S.status!==stateOf(l))return;
+      body+='<div class="vrow"><div class="tk">'+h(taskName(x))+(l.length?l.map(function(k){return '<div class="chips"><span class="note">'+h(nm(k.emp))+' · '+h(k.at.slice(11))+'</span>'+mark(k)+'</div>'}).join(''):'<div class="chips"><span class="chip late">'+h(t('notdone'))+'</span></div>')+'</div></div>';
+    });
+    if(body)out+='<div class="grp">'+h(t(g[1]))+' · '+h(fmtPer({f:g[0],per:per}))+'</div><div class="card">'+body+'</div>';
+  });
+  return out;
+}
+
+function viewTasks(f){
+  var m=tickMap(),per=period(f,S.date),today=S.d.today;
+  var rows=S.d.tasks.filter(function(x){return x.f===f}).map(function(x){var l=m[x.id+'~'+per]||[];return{t:x,l:l,s:stateOf(l)}});
+  var done=rows.filter(function(r){return r.s!=='pending'}).length,ver=rows.filter(function(r){return r.s==='verified'}).length;
+  var out=dateBar()+summary(rows.length,done,ver);
+  out+='<div class="row" style="margin:0 2px">'+statusSelect();
+  if(f==='W')out+='<select id="wday"><option value="0">'+h(t('alldays'))+'</option>'+[1,2,3,4,5,6].map(function(d){return '<option value="'+d+'" '+(S.wday===d?'selected':'')+'>'+h(dayName(d))+'</option>'}).join('')+'</select>';
+  out+='</div>';
+  var canTick=S.me.role!=='MANAGER'&&per===period(f,today);
+  var list=rows.filter(function(r){return(S.status==='all'||S.status===r.s)&&(f!=='W'||!S.wday||r.t.d===S.wday)});
+  if(f==='W')list.sort(function(a,b){return a.t.d-b.t.d});
+  if(f==='D')list.sort(function(a,b){return a.t.k-b.t.k});
+  var last=null;
+  list.forEach(function(r){
+    var g=f==='D'?(CATS[S.lang][r.t.k]||''):f==='W'?dayName(r.t.d):fmt(S.date,{month:'long',year:'numeric'});
+    if(g!==last){out+=(last===null?'':'</div>')+'<div class="grp">'+h(g)+'</div><div class="list">';last=g}
+    var mine=r.l.filter(function(x){return x.emp===S.me.name})[0];
+    var key=r.t.id+'~'+per,on=S.busy[key]!==undefined?S.busy[key]:!!mine;
+    var late=f==='W'&&r.s==='pending'&&per===period('W',today)&&r.t.d<dow(today);
+    out+='<div class="task '+(on?'mine':'')+'"><button class="tick" data-tick="'+h(r.t.id)+'" aria-pressed="'+on+'" aria-label="'+h(taskName(r.t))+'" '+(!canTick||(mine&&mine.v)||S.busy[key]!==undefined?'disabled':'')+'>'+(on?'✓':'')+'</button>'+
+      '<div class="tk"><div class="n">'+h(taskName(r.t))+'</div><div class="chips">'+(late?'<span class="chip late">'+h(t('late'))+'</span>':'')+r.l.map(chip).join('')+'</div></div></div>';
+  });
+  out+=last===null?'<div class="card">'+h(t('none'))+'</div>':'</div>';
+  return out;
+}
+
+function viewVerify(){
+  var q=S.d.queue.slice().sort(function(a,b){return b.per.localeCompare(a.per)||a.emp.localeCompare(b.emp)||a.at.localeCompare(b.at)});
+  var out='<div class="card row between"><div><b style="font-size:26px">'+q.length+'</b><div class="note">'+h(t('waiting'))+'</div></div>'+(q.length?'<button class="btn sun" data-act="vall">'+h(t('vall'))+'</button>':'')+'</div>';
+  if(!q.length)out+='<div class="card">'+h(t('allclear'))+'</div>';
+  var groups={},order=[];
+  q.forEach(function(x){if(!groups[x.emp]){groups[x.emp]=[];order.push(x.emp)}groups[x.emp].push(x)});
+  order.forEach(function(e){
+    out+='<div class="card"><div class="row between"><div class="row">'+avatar(e)+'<b>'+h(nm(e))+' ('+groups[e].length+')</b></div><button class="btn small" data-vemp="'+h(e)+'">'+h(t('vthese'))+'</button></div>'+
+      groups[e].map(function(x){return '<div class="vrow"><div class="tk">'+h(taskName(taskOf(x.tid))||x.tid)+'<div class="note">'+h(fmtPer(x))+' · '+h(t('at'))+' '+h(x.at.slice(11))+'</div></div><button class="btn pri small" data-vkey="'+h(x.key)+'" data-on="1">'+h(t('vbtn'))+'</button></div>'}).join('')+'</div>';
+  });
+  var done=S.d.ticks.filter(function(x){return x.v&&x.f==='D'&&x.per===S.date});
+  if(done.length)out+='<div class="card"><b>'+h(t('vdone'))+' · '+h(fmt(S.date))+'</b>'+done.map(function(x){return '<div class="vrow"><div class="tk">'+h(taskName(taskOf(x.tid))||x.tid)+'<div class="note">'+h(nm(x.emp))+'</div></div><button class="btn small" data-vkey="'+h(x.key)+'" data-on="0">'+h(t('undo'))+'</button></div>'}).join('')+'</div>';
+  return out;
+}
+
+function viewLive(){
+  var daily=S.d.tasks.filter(function(x){return x.f==='D'}),m=tickMap(),done=0,ver=0;
+  daily.forEach(function(x){var s=stateOf(m[x.id+'~'+S.date]||[]);if(s!=='pending')done++;if(s==='verified')ver++});
+  var day=S.d.ticks.filter(function(x){return x.f==='D'?x.per===S.date:x.at.slice(0,10)===S.date});
+  var out=dateBar()+summary(daily.length,done,ver);
+  out+='<div class="card">'+workers().map(function(u){
+    var mine=day.filter(function(x){return x.emp===u.name}),v=mine.filter(function(x){return x.v}).length;
+    return '<div class="vrow">'+avatar(u.name)+'<div class="tk"><b>'+h(nm(u.name))+'</b><div class="note">'+h(t('emp',{a:mine.length,b:v}))+'</div></div></div>'}).join('')+'</div>';
+  out+='<div class="card"><b>'+h(t('latest'))+'</b>'+(day.length?day.slice().sort(function(a,b){return b.at.localeCompare(a.at)}).slice(0,15).map(function(x){
+    return '<div class="vrow"><div class="note" style="width:44px">'+h(x.at.slice(11))+'</div><div class="tk">'+h(taskName(taskOf(x.tid))||x.tid)+'<div class="chips">'+chip(x)+'</div></div></div>'}).join(''):'<div class="note">'+h(t('none'))+'</div>')+'</div>';
+  out+='<div class="row"><button class="btn" data-act="wa">'+h(t('copyday'))+'</button></div>';
+  out+=allTasks();
+  return out;
+}
+
+function viewReport(){
+  var month=S.date.slice(0,7),rows=S.d.ticks.filter(function(x){return x.per.slice(0,7)===month});
+  var people=S.me.role==='STAFF'?workers().filter(function(u){return u.name===S.me.name}):workers();
+  var out=dateBar()+'<div class="card scroll"><b>'+h(fmt(month,{month:'long',year:'numeric'}))+'</b><table><thead><tr><th>'+h(t('staff'))+'</th><th>'+h(t('daily'))+'</th><th>'+h(t('weekly'))+'</th><th>'+h(t('monthly'))+'</th><th>'+h(t('verified'))+'</th></tr></thead><tbody>'+
+    people.map(function(u){var a=rows.filter(function(x){return x.emp===u.name});function c(f){return a.filter(function(x){return x.f===f}).length}
+      var v=a.filter(function(x){return x.v}).length;
+      return '<tr><td>'+h(nm(u.name))+'</td><td>'+c('D')+'</td><td>'+c('W')+'</td><td>'+c('M')+'</td><td>'+v+(a.length?' ('+Math.round(v*100/a.length)+'%)':'')+'</td></tr>'}).join('')+'</tbody></table></div>';
+  if(S.me.role!=='STAFF'){
+    var n=S.d.tasks.filter(function(x){return x.f==='D'}).length,end=month===S.d.today.slice(0,7)?S.d.today:addDays(addDays(month+'-01',31).slice(0,7)+'-01',-1),body='';
+    for(var s=end;s>=month+'-01';s=addDays(s,-1)){
+      var set={},vs={};rows.forEach(function(x){if(x.f==='D'&&x.per===s){set[x.tid]=1;if(x.v)vs[x.tid]=1}});
+      var a=Object.keys(set).length;
+      body+='<tr><td>'+h(fmt(s,{weekday:'short',day:'numeric',month:'short'}))+'</td><td>'+a+' / '+n+'</td><td>'+(n-a)+'</td><td>'+Object.keys(vs).length+'</td></tr>';
+    }
+    out+='<div class="card scroll"><table><thead><tr><th>'+h(t('date'))+'</th><th>'+h(t('done'))+'</th><th>'+h(t('pending'))+'</th><th>'+h(t('verified'))+'</th></tr></thead><tbody>'+body+'</tbody></table></div>';
+  }
+  return out;
+}
+
+/* ---------- actions ---------- */
+function toggle(tid){
+  var x=taskOf(tid),per=period(x.f,S.date),key=tid+'~'+per;
+  var on=!S.d.ticks.some(function(k){return k.tid===tid&&k.per===per&&k.emp===S.me.name});
+  S.busy[key]=on;render();
+  call({action:'tick',tid:tid,per:per,on:on}).then(function(r){
+    if(!r.ok)fail(r);
+    return refresh(true);
+  },function(){fail()}).then(function(){delete S.busy[key];render()});
+}
+function verify(keys,on,btn){
+  if(btn)btn.disabled=true;
+  call({action:'verify',keys:keys,on:on}).then(function(r){if(!r.ok)fail(r);refresh(true)},function(){fail();if(btn)btn.disabled=false});
+}
+function openModal(x){$('mbox').innerHTML=x;$('modal').classList.remove('hide')}
+function closeModal(){$('modal').classList.add('hide');$('mbox').innerHTML=''}
+function openAccount(){
+  var others=S.users.filter(function(u){return u.name!==S.me.name&&(S.me.role==='MANAGER'||(S.me.role==='TL'&&u.role==='STAFF'))});
+  openModal(langBar()+'<h3>'+h(t('chg'))+'</h3><form id="pwForm"><label>'+h(t('old'))+'</label><input class="field" type="password" id="p0"><label>'+h(t('nw'))+'</label><input class="field" type="password" id="p1"><label>'+h(t('conf'))+'</label><input class="field" type="password" id="p2"><div class="err" id="perr"></div><button class="btn pri" style="width:100%">'+h(t('save'))+'</button></form>'+
+    (others.length?'<h3>'+h(t('resetT'))+'</h3><div class="row"><select id="rwho">'+others.map(function(u){return '<option value="'+h(u.name)+'">'+h(nm(u.name))+'</option>'}).join('')+'</select><button class="btn" data-act="reset">'+h(t('resetB'))+'</button></div>':'')+
+    '<div class="row between" style="margin-top:18px"><button class="btn" data-act="close">'+h(t('close'))+'</button><button class="btn" data-act="logout">'+h(t('logout'))+'</button></div>');
+}
+function savePassword(){
+  var o=$('p0').value,n=$('p1').value,c=$('p2').value,er=$('perr');
+  if(n.length<4){er.textContent=t('short');return}
+  if(n!==c){er.textContent=t('nomatch');return}
+  call({action:'change',old:o,next:n}).then(function(r){
+    if(!r.ok){if(r.error==='session'){fail(r);return}er.textContent=t(r.error);return}
+    S.token=r.token;store('hk_token',r.token);closeModal();toast(t('changed'));
+  },function(){er.textContent=t('net')});
+}
+function dayReport(){
+  var daily=S.d.tasks.filter(function(x){return x.f==='D'}),m=tickMap(),pend=[],done=0;
+  daily.forEach(function(x){if((m[x.id+'~'+S.date]||[]).length)done++;else pend.push('- '+taskName(x))});
+  var out='*Kedia Advisory - '+t('title')+'*\n'+fmt(S.date)+'\n\n'+t('done')+': '+done+' / '+daily.length+'\n';
+  workers().forEach(function(u){out+=nm(u.name)+': '+S.d.ticks.filter(function(x){return x.f==='D'&&x.per===S.date&&x.emp===u.name}).length+'\n'});
+  return out+'\n'+t('pending')+' ('+pend.length+'):\n'+pend.join('\n');
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+  if(d.lang){S.lang=d.lang;store('hk_lang',S.lang);if(!S.token)renderLogin();else{render();if(!$('modal').classList.contains('hide'))openAccount()}return}
+  if(d.user){S.sel=d.user;S.err='';renderLogin();$('pw').focus();return}
+  if(d.tab){S.tab=d.tab;window.scrollTo(0,0);render();return}
+  if(d.tick){toggle(d.tick);return}
+  if(d.vkey){verify([d.vkey],d.on==='1',b);return}
+  if(d.vemp){verify(S.d.queue.filter(function(x){return x.emp===d.vemp}).map(function(x){return x.key}),true,b);return}
+  switch(d.act){
+    case 'vall':if(confirm(t('confirmAll',{n:S.d.queue.length})))verify(S.d.queue.map(function(x){return x.key}),true,b);break;
+    case 'prev':setDate(addDays(S.date,-1));break;
+    case 'next':setDate(addDays(S.date,1));break;
+    case 'today':setDate(S.d.today);break;
+    case 'account':openAccount();break;
+    case 'close':closeModal();break;
+    case 'logout':logout();break;
+    case 'reset':call({action:'reset',name:$('rwho').value}).then(function(r){if(r.ok)toast(t('resetDone'));else fail(r)},function(){fail()});break;
+    case 'wa':openModal('<textarea id="rep" readonly></textarea><div class="row between"><button class="btn" data-act="close">'+h(t('close'))+'</button><button class="btn pri" data-act="copy">'+h(t('copy'))+'</button></div>');$('rep').value=dayReport();break;
+    case 'copy':$('rep').select();if(navigator.clipboard)navigator.clipboard.writeText($('rep').value).then(function(){toast(t('copied'))},function(){});break;
+  }
+});
+function setDate(d){
+  if(!d||d>S.d.today)d=S.d.today;
+  S.date=d;S.follow=d===S.d.today;refresh(true);
+}
+document.addEventListener('change',function(e){
+  if(e.target.id==='date')setDate(e.target.value);
+  if(e.target.id==='status'){S.status=e.target.value;render()}
+  if(e.target.id==='wday'){S.wday=Number(e.target.value);render()}
+});
+document.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(e.target.id==='loginForm')doLogin();
+  if(e.target.id==='pwForm')savePassword();
+});
+
+(function(){
+  var l=store('hk_lang');if(L[l])S.lang=l;
+  S.token=store('hk_token');
+  if(!S.token){renderLogin();loadNames();return}
+  call({action:'data',date:'',ver:''}).then(function(r){
+    if(!r.ok){logout();return}
+    S.me=r.me;start();
+  },function(){logout()});
+})();
+</script>
+</body>
+</html>
